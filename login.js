@@ -1,3 +1,5 @@
+import { enforceZuneServiceAccess } from "./zune-service-guard.js";
+await enforceZuneServiceAccess();
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { verifyOptionalMfa } from "./mfa-optional.js";
 
