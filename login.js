@@ -1,4 +1,5 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { verifyOptionalMfa } from "./mfa-optional.js";
 
 const SUPABASE_URL = "https://rpkogiieegqgxqbzwxwo.supabase.co";
 const SUPABASE_KEY = "sb_publishable_2TEqZv-NBM9n5knU46ngqA_wqO3V1uf";
@@ -92,6 +93,7 @@ form.addEventListener("submit", async event => {
     });
     if (error) throw error;
     if (!sessionData.session) throw new Error("Seller session haikuundwa. Jaribu tena.");
+    await verifyOptionalMfa(supabase);
     const [{ data: currentStore, error: storeError }, { data: owner, error: ownerError }] = await Promise.all([
       supabase.rpc("zune_seller_portal_current_store"),
       supabase.rpc("zune_seller_owner_id")
