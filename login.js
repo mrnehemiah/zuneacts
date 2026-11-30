@@ -64,13 +64,10 @@ form.addEventListener("submit",async event=>{
       window.location.replace("./dashboard.html?access=admin");
       return;
     }
-    const [{data:owner,error:ownerError},{data:storeData,error:storeError}]=await Promise.all([
-      supabase.rpc("zune_seller_owner_id"),supabase.rpc("zune_seller_portal_current_store")
-    ]);
-    if(ownerError||!owner) throw new Error("Akaunti hii haijaunganishwa na duka la Seller.");
-    if(storeError) throw new Error("Duka halijathibitishwa: "+storeError.message);
+    const {data:storeData,error:storeError}=await supabase.rpc("zune_seller_portal_current_store");
+    if(storeError) throw new Error("Imeshindikana kuthibitisha duka lako: "+storeError.message);
     const store=Array.isArray(storeData)?storeData[0]:storeData;
-    if(!store?.store_name) throw new Error("Duka la akaunti hii halijapatikana.");
+    if(!store?.store_name) throw new Error("Huwezi kuingia Seller Portal kabla ya kutengeneza duka na kukamilisha idhini ya ombi lako la Seller.");
     window.location.replace("./dashboard.html");
   }catch(error){
     await supabase.auth.signOut({scope:"local"}).catch(()=>{});
