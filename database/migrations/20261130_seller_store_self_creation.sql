@@ -276,32 +276,31 @@ with check (
 drop policy if exists "zune_danger_seller_stores_insert_guard" on public.stores;
 create policy "zune_danger_seller_stores_insert_guard"
 on public.stores
+as restrictive
 for insert
 to authenticated
 with check (
-  (
-    zune_access.system_module_enabled('seller_dashboard')
-    and owner_id = public.zune_seller_portal_owner_for_setup()
-    and exists (
-      select 1 from public.profiles p
-       where p.id = stores.owner_id
-         and p.role = 'vendor'
-         and p.is_verified = true
-         and coalesce(p.account_status, 'active') = 'active'
-         and p.removed_at is null
-    )
-    and (
-      select a.status from public.seller_applications a
-       where a.user_id = stores.owner_id
-       order by a.created_at desc
-       limit 1
-    ) = 'approved'
-    and public.zune_current_session_valid()
-  )
-  or
-  (
+  public.zune_current_session_valid()
+  and (
     zune_access.is_current_admin()
-    and public.zune_current_session_valid()
+    or (
+      zune_access.system_module_enabled('seller_dashboard')
+      and owner_id = public.zune_seller_portal_owner_for_setup()
+      and exists (
+        select 1 from public.profiles p
+         where p.id = stores.owner_id
+           and p.role = 'vendor'
+           and p.is_verified = true
+           and coalesce(p.account_status, 'active') = 'active'
+           and p.removed_at is null
+      )
+      and (
+        select a.status from public.seller_applications a
+         where a.user_id = stores.owner_id
+         order by a.created_at desc
+         limit 1
+      ) = 'approved'
+    )
   )
 );
 
