@@ -40,10 +40,6 @@ begin
        and p.role = 'vendor'
        and coalesce(p.account_status, 'active') = 'active'
        and p.removed_at is null
-       and exists (
-         select 1 from public.seller_applications a
-          where a.user_id = p.id and a.status = 'approved'
-       )
   ) then
     return null;
   end if;
@@ -202,11 +198,11 @@ begin
 
   select * into v_application
     from public.seller_applications a
-   where a.user_id = v_owner and a.status = 'approved'
+   where a.user_id = v_owner
    order by a.created_at desc
    limit 1;
 
-  if not found then
+  if not found or v_application.status is distinct from 'approved' then
     raise exception 'SELLER_APPLICATION_NOT_APPROVED';
   end if;
 
@@ -265,10 +261,12 @@ with check (
        and coalesce(p.account_status, 'active') = 'active'
        and p.removed_at is null
   )
-  and exists (
-    select 1 from public.seller_applications a
-     where a.user_id = stores.owner_id and a.status = 'approved'
-  )
+  and (
+    select a.status from public.seller_applications a
+     where a.user_id = stores.owner_id
+     order by a.created_at desc
+     limit 1
+  ) = 'approved'
   and public.zune_current_session_valid()
 );
 
