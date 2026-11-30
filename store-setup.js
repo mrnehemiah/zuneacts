@@ -113,7 +113,7 @@ async function init() {
   if (context.is_verified !== true) {
     renderGate(tr("Uthibitishaji wa akaunti unahitajika","Account verification required"),
       tr("Maombi yako yameidhinishwa, lakini akaunti yako bado haijawekwa Verified. Kamilisha uthibitishaji wa akaunti kwanza; baada ya hapo unaweza kutengeneza duka.","Your application is approved, but your account is not yet Verified. Complete account verification first, then return here to create your store."),
-      '<a class="setup-link primary" href="https://mrnehemiah.github.io/verification.html">' + tr("Endelea na verification","Continue verification") + '</a><a class="setup-link" href="./index.html">' + tr("Rudi Login","Back to login") + '</a>', "warning");
+      '<a class="setup-link primary" href="https://mrnehemiah.github.io/zune-account-/verification.html">' + tr("Endelea na verification","Continue verification") + '</a><a class="setup-link" href="./index.html">' + tr("Rudi Login","Back to login") + '</a>', "warning");
     return;
   }
   renderForm(context);
