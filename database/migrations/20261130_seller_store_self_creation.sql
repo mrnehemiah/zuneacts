@@ -309,4 +309,81 @@ with check (
 -- seller-promotion and notification triggers intact.
 drop trigger if exists zune_sync_approved_store on public.seller_applications;
 
+
+-- Keep the existing notification trigger, but make its approval message match
+-- the new onboarding sequence (Verified Account first, then self-service store).
+create or replace function private.zune_notify_seller_application_user()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $function$
+declare
+  v_title_sw text;
+  v_title_en text;
+  v_body_sw text;
+  v_body_en text;
+  v_type text := 'seller_application';
+begin
+  if new.user_id is null then
+    return new;
+  end if;
+
+  if tg_op = 'INSERT' then
+    if lower(coalesce(new.status, 'pending')) not in ('pending', 'under_review') then
+      return new;
+    end if;
+    v_title_sw := 'Maombi yametumwa';
+    v_title_en := 'Application submitted';
+    v_body_sw := 'Tumepokea maombi yako ya kufungua duka la ZUNE. Hali: Inasubiri ukaguzi.';
+    v_body_en := 'We received your ZUNE seller application. Status: Pending review.';
+  elsif tg_op = 'UPDATE' and old.status is distinct from new.status then
+    case lower(coalesce(new.status, ''))
+      when 'approved' then
+        v_title_sw := 'Maombi yamekubaliwa!';
+        v_title_en := 'Application approved!';
+        v_body_sw := 'Hongera! Maombi yako ya Seller yameidhinishwa. Hakikisha akaunti yako imewekwa Verified, kisha ingia Seller Portal kutengeneza duka lako.';
+        v_body_en := 'Congratulations! Your Seller application is approved. Make sure your account is Verified, then sign in to Seller Portal to create your store.';
+      when 'rejected' then
+        v_title_sw := 'Maombi hayajakubaliwa';
+        v_title_en := 'Application not approved';
+        v_body_sw := 'Maombi yako ya Seller hayajakubaliwa. Fungua akaunti yako kuona maelezo zaidi.';
+        v_body_en := 'Your seller application was not approved. Open your account to review the details.';
+      when 'needs_info' then
+        v_title_sw := 'Taarifa zaidi zinahitajika';
+        v_title_en := 'More information required';
+        v_body_sw := 'Tafadhali fungua akaunti yako na ukague maelezo yaliyoombwa na Admin Mkuu.';
+        v_body_en := 'Please open your account and review the additional information requested by Admin.';
+      when 'more_info_required' then
+        v_title_sw := 'Taarifa zaidi zinahitajika';
+        v_title_en := 'More information required';
+        v_body_sw := 'Tafadhali fungua akaunti yako na ukague maelezo yaliyoombwa na Admin Mkuu.';
+        v_body_en := 'Please open your account and review the additional information requested by Admin.';
+      else
+        return new;
+    end case;
+  else
+    return new;
+  end if;
+
+  insert into public.notifications
+    (user_id, type, title_sw, title_en, body_sw, body_en, data)
+  values
+    (
+      new.user_id,
+      v_type,
+      v_title_sw,
+      v_title_en,
+      v_body_sw,
+      v_body_en,
+      pg_catalog.jsonb_build_object(
+        'application_id', new.id,
+        'status', new.status
+      )
+    );
+
+  return new;
+end;
+$function$;
+
 commit;
