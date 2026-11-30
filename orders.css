@@ -33,3 +33,5 @@
 
 /* Keep the same five-item navigation visible through tablet widths */
 @media(max-width:900px){.desktop-nav{display:none!important}body{padding-bottom:88px}.bottom-nav{position:fixed!important;display:flex!important;inset:auto 0 0!important;z-index:50!important;justify-content:space-around;background:#073f32;padding:9px 4px calc(9px + env(safe-area-inset-bottom));box-shadow:0 -5px 20px #102f2418}.bottom-nav a{flex:1;min-width:0;padding:3px 0}}
+
+.order-products{display:grid;gap:8px;min-width:0}.order-products .product{padding:5px 0;min-width:0}.order-products .product+.product{border-top:1px solid var(--line);padding-top:9px}.order-row .status.other{background:#f0f2f0;color:#59665f}
