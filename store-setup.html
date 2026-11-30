@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="sw">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#075b42">
+  <meta name="description" content="Unda na kamilisha duka lako la ZUNE baada ya uthibitisho na idhini.">
+  <title>ZUNE | Tengeneza duka</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./store-setup.css?v=20261130-1">
+  <link rel="stylesheet" href="./premium-3d.css?v=20261122-global-3d-1">
+  <script type="module">
+    import { enforceZuneServiceAccess } from "./zune-service-guard.js?v=20261130-store-setup";
+    await enforceZuneServiceAccess();
+  </script>
+</head>
+<body>
+  <main class="setup-page">
+    <div class="setup-glow setup-glow-a"></div><div class="setup-glow setup-glow-b"></div>
+    <header class="setup-brand"><a href="./index.html" aria-label="ZUNE">ⓏⓊⓃⒺ</a><span>SELLER PORTAL</span></header>
+    <section class="setup-card" id="setupRoot" aria-live="polite">
+      <div class="setup-loading"><span class="loader"></span><p>Inapakia taarifa za akaunti yako...</p></div>
+    </section>
+    <footer class="setup-footer">ZUNE · YOUR STORE. YOUR BUSINESS.</footer>
+  </main>
+  <script type="module" src="./store-setup.js?v=20261130-self-create-1"></script>
+</body>
+</html>
