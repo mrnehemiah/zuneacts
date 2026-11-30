@@ -290,10 +290,12 @@ with check (
          and coalesce(p.account_status, 'active') = 'active'
          and p.removed_at is null
     )
-    and exists (
-      select 1 from public.seller_applications a
-       where a.user_id = stores.owner_id and a.status = 'approved'
-    )
+    and (
+      select a.status from public.seller_applications a
+       where a.user_id = stores.owner_id
+       order by a.created_at desc
+       limit 1
+    ) = 'approved'
     and public.zune_current_session_valid()
   )
   or
