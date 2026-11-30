@@ -8,7 +8,7 @@ const SUPABASE_KEY = "sb_publishable_2TEqZv-NBM9n5knU46ngqA_wqO3V1uf";
 const AUTH_URL = SUPABASE_URL + "/functions/v1/seller-portal-auth";
 const supabase = createClient(SUPABASE_URL, SUPABASE_KEY, {
   auth: {
-    storageKey: "zune-seller-portal-auth",
+    storageKey: "sb-rpkogiieegqgxqbzwxwo-auth-token",
     persistSession: true,
     autoRefreshToken: true,
     detectSessionInUrl: false
@@ -44,6 +44,22 @@ const nameField = document.querySelector("#storeName");
 const passField = document.querySelector("#storePassword");
 const message = document.querySelector("#formMessage");
 const loginButton = document.querySelector("#loginButton");
+const adminEmailGroup = document.querySelector("#adminEmailGroup");
+const adminEmailField = document.querySelector("#adminEmail");
+const adminLoginToggle = document.querySelector("#adminLoginToggle");
+let adminMode = false;
+
+adminLoginToggle?.addEventListener("click", () => {
+  adminMode = !adminMode;
+  adminEmailGroup.hidden = !adminMode;
+  nameField.previousElementSibling.hidden = adminMode;
+  nameField.closest(".field").hidden = adminMode;
+  document.querySelector(".password-row").querySelector("label").textContent = adminMode ? "Password ya Admin" : copy[lang].passwordLabel;
+  document.querySelector(".password-row").querySelector("a").hidden = adminMode;
+  passField.placeholder = adminMode ? "Ingiza password ya ZUNE Account" : copy[lang].passwordPlaceholder;
+  adminLoginToggle.textContent = adminMode ? "Rudi kwenye kuingia kwa duka" : "Admin? Ingia kwa email na password ya ZUNE";
+  loginButton.querySelector("span").textContent = adminMode ? "INGIA KAMA ADMIN" : copy[lang].login;
+});
 
 async function callAuth(payload) {
   const response = await fetch(AUTH_URL, {
@@ -79,6 +95,30 @@ form.addEventListener("submit", async event => {
   message.textContent = "";
   const storeName = nameField.value.trim();
   const password = passField.value;
+  if (adminMode) {
+    const email = String(adminEmailField?.value || "").trim().toLowerCase();
+    if (!email || !password) { message.textContent = "Weka email na password ya ZUNE Account."; return; }
+    loginButton.disabled = true;
+    loginButton.querySelector("span").textContent = "INAINGIA...";
+    try {
+      const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+      if (error) throw error;
+      const { data: profile, error: profileError } = await supabase.from("profiles").select("role,account_status,removed_at").eq("id", data.user.id).maybeSingle();
+      if (profileError) throw profileError;
+      if (profile?.role !== "admin" || (profile.account_status && profile.account_status !== "active") || profile.removed_at) {
+        await supabase.auth.signOut({ scope: "local" });
+        throw new Error("Akaunti hii haina ruhusa ya Admin.");
+      }
+      await verifyOptionalMfa(supabase);
+      window.location.assign("./dashboard.html?access=admin");
+    } catch (error) {
+      message.textContent = error.message || "Imeshindikana kuthibitisha Admin.";
+    } finally {
+      loginButton.disabled = false;
+      loginButton.querySelector("span").textContent = "INGIA KAMA ADMIN";
+    }
+    return;
+  }
   if (!storeName || !password) {
     message.textContent = copy[lang].missing;
     return;
