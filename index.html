@@ -42,6 +42,10 @@ await enforceZuneServiceAccess();
       </div>
 
       <form id="loginForm" novalidate>
+        <div id="adminEmailGroup" hidden>
+          <label for="adminEmail">Email ya Admin</label>
+          <div class="field"><input id="adminEmail" type="email" autocomplete="username" placeholder="admin@zune.com"></div>
+        </div>
         <label for="storeName" data-i18n="storeLabel">Jina la duka</label>
         <div class="field">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9 12 4l8.5 5v10.5H3.5V9Z"/><path d="M8 19.5v-6h8v6M3.5 9h17"/></svg>
@@ -60,6 +64,7 @@ await enforceZuneServiceAccess();
         <a class="setup-link" href="./setup.html" data-i18n="firstSetup">Mara ya kwanza? Tengeneza password ya duka</a>
         <p id="formMessage" class="form-message" role="status" aria-live="polite"></p>
         <button class="submit-button" type="submit" id="loginButton"><span data-i18n="login">INGIA KWENYE DUKA</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+        <button type="button" id="adminLoginToggle" class="link-button" style="display:block;margin:14px auto 0">Admin? Ingia kwa email na password ya ZUNE</button>
       </form>
       <div class="card-footer"><a class="marketplace-apply-link" href="https://mrnehemiah.github.io/Z-marketing-/" target="_blank" rel="noopener noreferrer" data-i18n="footer">Duka jipya? Omba kufungua duka kupitia ZUNE Marketplace. <span aria-hidden="true">↗</span></a></div>
     </section>
