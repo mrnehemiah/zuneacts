@@ -73,7 +73,7 @@ form.addEventListener("submit",async event=>{
     if(!store?.store_name) throw new Error("Duka la akaunti hii halijapatikana.");
     window.location.replace("./dashboard.html");
   }catch(error){
-    if(error?.message?.toLowerCase().includes("seller portal")) await supabase.auth.signOut({scope:"local"});
+    await supabase.auth.signOut({scope:"local"}).catch(()=>{});
     message.textContent=error.message||copy[lang].generic;
   }finally{
     loginButton.disabled=false;loginButton.querySelector("span").textContent=copy[lang].login;
