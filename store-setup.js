@@ -100,7 +100,7 @@ async function init() {
   const context = row(data);
   if (!context) throw new Error(tr("Taarifa za Seller hazijapatikana. Hakikisha maombi yako yameidhinishwa.","Seller details were not found. Make sure your application is approved."));
   if (context.store_exists) {
-    location.replace("./dashboard.html");
+    location.replace("./index.html");
     return;
   }
   if (String(context.application_status || "").toLowerCase() !== "approved") {
