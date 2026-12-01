@@ -76,12 +76,15 @@ async function createStore(event) {
     if (error) throw error;
     const created = row(data);
     if (!created?.store_id) throw new Error(tr("Duka halikuundwa. Jaribu tena.","The store was not created. Please try again."));
-    await supabase.auth.signOut({ scope: "local" });\n    location.replace("./setup.html?store=" + encodeURIComponent(created.store_name));\n    return;
+    await supabase.auth.signOut({ scope: "local" });
+    location.replace("./setup.html?store=" + encodeURIComponent(created.store_name));
+    return;
   } catch (error) {
     console.error("ZUNE store creation:", error);
     const text = String(error?.message || "");
     if (/STORE_ALREADY_EXISTS|duplicate key|unique constraint/i.test(text)) {
-      await supabase.auth.signOut({ scope: "local" });\n      location.replace("./index.html");
+      await supabase.auth.signOut({ scope: "local" });
+      location.replace("./index.html");
       return;
     }
     message(text || tr("Imeshindikana kutengeneza duka. Hakiki taarifa zako kisha ujaribu tena.","Could not create your store. Check your details and try again."));
