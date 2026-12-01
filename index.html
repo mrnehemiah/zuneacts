@@ -14,6 +14,7 @@ await enforceZuneServiceAccess();
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="login.css">
+  <link rel="stylesheet" href="onboarding-paths.css?v=20261201-1">
 <link rel="stylesheet" href="premium-3d.css?v=20261121">
   <link rel="stylesheet" href="premium-3d.css?v=20261122-global-3d-1">
 </head>
@@ -59,7 +60,10 @@ await enforceZuneServiceAccess();
         <p id="formMessage" class="form-message" role="status" aria-live="polite"></p>
         <button class="submit-button" type="submit" id="loginButton"><span data-i18n="login">INGIA</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
       </form>
-      <div class="card-footer"><a class="marketplace-apply-link" href="https://mrnehemiah.github.io/Z-marketing-/" target="_blank" rel="noopener noreferrer" data-i18n="footer">Duka jipya? Omba kufungua duka kupitia ZUNE Marketplace. <span aria-hidden="true">↗</span></a></div>
+      <div class="card-footer onboarding-paths" aria-label="Seller onboarding options">
+        <section class="path-card path-apply"><span class="path-icon" aria-hidden="true">✦</span><div class="path-copy"><strong data-i18n="newSeller">Mpya ZUNE?</strong><p data-i18n="applySeller">Tuma maombi ya kujiunga kama Seller kupitia ZUNE Marketplace.</p><a href="https://mrnehemiah.github.io/Z-marketing-/seller-application.html" target="_blank" rel="noopener noreferrer" data-i18n="applyCta">OMBA KUWA SELLER <span aria-hidden="true">↗</span></a></div></section>
+        <section class="path-card path-create"><span class="path-icon" aria-hidden="true">✓</span><div class="path-copy"><strong data-i18n="verifiedSeller">Tayari umeidhinishwa na kuthibitishwa?</strong><p data-i18n="verifiedSellerHelp">Ingia kwa akaunti yako ya ZUNE. Kama bado huna duka, tutakupeleka moja kwa moja kulitengeneza.</p></div></section>
+      </div>
     </section>
     <footer class="page-footer"><span>© 2026 ZUNE</span><a href="https://whatsapp.com/channel/0029Vb98cx12v1J0skZQ5K36" target="_blank" rel="noopener" data-i18n="help">Unahitaji msaada?</a></footer>
   </main>
