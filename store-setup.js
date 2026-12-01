@@ -21,7 +21,7 @@ function renderGate(title, body, actions = "", kind = "") {
 function renderForm(context) {
   const storeName = context.application_store_name || "";
   root.innerHTML = `
-    <div class="setup-progress" aria-label="Hatua ya uundaji wa duka"><span class="progress-step done"><b>1</b><small>${tr("Maombi","Application")}</small></span><i></i><span class="progress-step done"><b>2</b><small>${tr("Uthibitisho","Verification")}</small></span><i></i><span class="progress-step active"><b>3</b><small>${tr("Duka","Store")}</small></span></div><p class="setup-kicker">HATUA YA 3 · CREATE YOUR STORE</p>
+    <p class="setup-kicker">HATUA YA 1 · CREATE YOUR STORE</p>
     <h1>${tr("Tengeneza duka lako","Create your store")}</h1>
     <p class="setup-intro">${tr("Maombi yako yameidhinishwa na akaunti yako imethibitishwa. Jina la duka uliloweka kwenye maombi limejazwa hapa moja kwa moja. Kamilisha taarifa za duka lako ili kuendelea.","Your seller application is approved and your account is verified. The store name from your application has been prefilled. Complete your store details to continue.")}</p>
     <form id="storeSetupForm" novalidate>
@@ -76,7 +76,7 @@ async function createStore(event) {
     if (error) throw error;
     const created = row(data);
     if (!created?.store_id) throw new Error(tr("Duka halikuundwa. Jaribu tena.","The store was not created. Please try again."));
-    root.innerHTML = '<p class="setup-kicker">HATUA YA 4 · STORE ACCESS</p><h1>' + tr("Duka lako limeundwa!","Your store is ready!") + '</h1><div class="setup-status"><strong>' + esc(created.store_name) + '</strong>' + tr("Store ID: ","Store ID: ") + esc(created.store_code) + '<br>' + tr("Hatua inayofuata ni kuweka password ya kuingia Seller Dashboard kwa kutumia OTP itakayotumwa kwenye email ya akaunti yako iliyosajiliwa. Baada ya hapo utaingia kwa jina la duka na password yako.","Next, set your Seller Dashboard password using the OTP sent to your registered account email. After that, sign in with your store name and password.") + '</div><div class="setup-actions"><a class="setup-link primary" href="./setup.html?mode=setup&store=' + encodeURIComponent(created.store_name) + '">' + tr("Weka password ya duka","Set store password") + '</a><a class="setup-link" href="./store-appearance.html">' + tr("Mipangilio ya muonekano","Store appearance") + '</a></div>';
+    root.innerHTML = '<p class="setup-kicker">HATUA YA 2 · STORE CREATED</p><h1>' + tr("Duka lako limeundwa!","Your store is ready!") + '</h1><div class="setup-status"><strong>' + esc(created.store_name) + '</strong>' + tr("Store ID: ","Store ID: ") + esc(created.store_code) + '<br>' + tr("Sasa unaweza kuendelea kwenye Seller Dashboard na kuongeza nembo, jalada na mipangilio mingine ya duka.","You can now continue to Seller Dashboard and add your logo, cover image and other store settings.") + '</div><div class="setup-actions"><a class="setup-link primary" href="./dashboard.html">' + tr("Fungua Seller Dashboard","Open Seller Dashboard") + '</a><a class="setup-link" href="./store-appearance.html">' + tr("Mipangilio ya muonekano","Store appearance") + '</a></div>';
   } catch (error) {
     console.error("ZUNE store creation:", error);
     const text = String(error?.message || "");
