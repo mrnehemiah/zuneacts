@@ -21,7 +21,7 @@ function renderGate(title, body, actions = "", kind = "") {
 function renderForm(context) {
   const storeName = context.application_store_name || "";
   root.innerHTML = `
-    <p class="setup-kicker">HATUA YA 1 · CREATE YOUR STORE</p>
+    <div class="setup-progress" aria-label="Hatua ya uundaji wa duka"><span class="progress-step done"><b>1</b><small>${tr("Maombi","Application")}</small></span><i></i><span class="progress-step done"><b>2</b><small>${tr("Uthibitisho","Verification")}</small></span><i></i><span class="progress-step active"><b>3</b><small>${tr("Duka","Store")}</small></span></div><p class="setup-kicker">HATUA YA 3 · CREATE YOUR STORE</p>
     <h1>${tr("Tengeneza duka lako","Create your store")}</h1>
     <p class="setup-intro">${tr("Maombi yako yameidhinishwa na akaunti yako imethibitishwa. Jina la duka uliloweka kwenye maombi limejazwa hapa moja kwa moja. Kamilisha taarifa za duka lako ili kuendelea.","Your seller application is approved and your account is verified. The store name from your application has been prefilled. Complete your store details to continue.")}</p>
     <form id="storeSetupForm" novalidate>
