@@ -23,11 +23,11 @@ function renderForm(context) {
   root.innerHTML = `
     <p class="setup-kicker">HATUA YA 1 · CREATE YOUR STORE</p>
     <h1>${tr("Tengeneza duka lako","Create your store")}</h1>
-    <p class="setup-intro">${tr("Maombi yako yameidhinishwa na akaunti yako imethibitishwa. Jina la duka uliloweka kwenye maombi limejazwa hapa moja kwa moja. Kamilisha taarifa za duka lako ili kuendelea.","Your seller application is approved and your account is verified. The store name from your application has been prefilled. Complete your store details to continue.")}</p>
+    <p class="setup-intro">${tr("Maombi yako yameidhinishwa. Jina la duka uliloweka kwenye maombi limejazwa hapa. Kamilisha taarifa za duka lako ili kuweka PIN ya kuingia.","Your seller application is approved. The store name from your application has been prefilled. Complete your store details to set your store PIN.")}</p>
     <form id="storeSetupForm" novalidate>
       <h2 class="setup-section">${tr("Utambulisho wa duka","Store identity")}</h2>
       <div class="setup-grid">
-        <div class="setup-field full"><label for="storeName">${tr("Jina la duka *","Store name *")}</label><input id="storeName" name="store_name" maxlength="120" required value="${esc(storeName)}"></div>
+        <div class="setup-field full"><label for="storeName">${tr("Jina la duka *","Store name *")}</label><input id="storeName" name="store_name" maxlength="120" required readonly value="${esc(storeName)}"></div>
         <div class="setup-field"><label for="category">${tr("Aina ya biashara","Business category")}</label><input id="category" name="category" maxlength="100" value="${esc(context.category || "")}"></div>
         <div class="setup-field"><label for="phone">${tr("Simu ya biashara","Business phone")}</label><input id="phone" name="phone" type="tel" maxlength="30" value="${esc(context.phone || "")}"></div>
         <div class="setup-field"><label for="region">${tr("Mkoa","Region")}</label><input id="region" name="region" maxlength="100" value="${esc(context.region || "")}"></div>
@@ -76,12 +76,12 @@ async function createStore(event) {
     if (error) throw error;
     const created = row(data);
     if (!created?.store_id) throw new Error(tr("Duka halikuundwa. Jaribu tena.","The store was not created. Please try again."));
-    root.innerHTML = '<p class="setup-kicker">HATUA YA 2 · STORE CREATED</p><h1>' + tr("Duka lako limeundwa!","Your store is ready!") + '</h1><div class="setup-status"><strong>' + esc(created.store_name) + '</strong>' + tr("Store ID: ","Store ID: ") + esc(created.store_code) + '<br>' + tr("Sasa unaweza kuendelea kwenye Seller Dashboard na kuongeza nembo, jalada na mipangilio mingine ya duka.","You can now continue to Seller Dashboard and add your logo, cover image and other store settings.") + '</div><div class="setup-actions"><a class="setup-link primary" href="./dashboard.html">' + tr("Fungua Seller Dashboard","Open Seller Dashboard") + '</a><a class="setup-link" href="./store-appearance.html">' + tr("Mipangilio ya muonekano","Store appearance") + '</a></div>';
+    await supabase.auth.signOut({ scope: "local" });\n    location.replace("./setup.html?store=" + encodeURIComponent(created.store_name));\n    return;
   } catch (error) {
     console.error("ZUNE store creation:", error);
     const text = String(error?.message || "");
     if (/STORE_ALREADY_EXISTS|duplicate key|unique constraint/i.test(text)) {
-      location.replace("./dashboard.html");
+      await supabase.auth.signOut({ scope: "local" });\n      location.replace("./index.html");
       return;
     }
     message(text || tr("Imeshindikana kutengeneza duka. Hakiki taarifa zako kisha ujaribu tena.","Could not create your store. Check your details and try again."));
@@ -108,12 +108,6 @@ async function init() {
     renderGate(tr("Maombi bado hayajaidhinishwa","Application not approved yet"),
       tr("Hali ya maombi yako ni: ","Your application status is: ") + status + tr(". Unaweza kutengeneza duka baada ya Admin kuidhinisha maombi yako.",". You can create your store after Admin approves your application."),
       '<a class="setup-link" href="https://mrnehemiah.github.io/Z-marketing-/seller-application.html">' + tr("Angalia maombi yangu","View my application") + '</a>', "pending");
-    return;
-  }
-  if (context.is_verified !== true) {
-    renderGate(tr("Uthibitishaji wa akaunti unahitajika","Account verification required"),
-      tr("Maombi yako yameidhinishwa, lakini akaunti yako bado haijawekwa Verified. Kamilisha uthibitishaji wa akaunti kwanza; baada ya hapo unaweza kutengeneza duka.","Your application is approved, but your account is not yet Verified. Complete account verification first, then return here to create your store."),
-      '<a class="setup-link primary" href="https://mrnehemiah.github.io/zune-account-/verification.html">' + tr("Endelea na verification","Continue verification") + '</a><a class="setup-link" href="./index.html">' + tr("Rudi Login","Back to login") + '</a>', "warning");
     return;
   }
   renderForm(context);
