@@ -4,10 +4,11 @@ const MODULE_KEY = "seller_dashboard";
 const SESSION_KEYS = ["zune-seller-portal-auth","sb-rpkogiieegqgxqbzwxwo-auth-token"];
 
 const SELLER_APPLICATION_URL = "https://mrnehemiah.github.io/Z-marketing-/seller-application.html";
-const SELLER_ONBOARDING_PATHS = new Set(["/", "/index.html", "/setup.html", "/setup-verify.html", "/store-setup.html", "/storefront.html"]);
+const SELLER_ONBOARDING_PAGES = new Set(["index.html", "setup.html", "setup-verify.html", "store-setup.html", "storefront.html"]);
 
 function isSellerOnboardingPath() {
-  return SELLER_ONBOARDING_PATHS.has(location.pathname);
+  const page = location.pathname.split("/").filter(Boolean).pop() || "index.html";
+  return SELLER_ONBOARDING_PAGES.has(page);
 }
 
 async function sellerRpc(name, token) {
