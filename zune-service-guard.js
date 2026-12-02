@@ -7,6 +7,7 @@ const SELLER_APPLICATION_URL = "https://mrnehemiah.github.io/Z-marketing-/seller
 const SELLER_ONBOARDING_PAGES = new Set(["index.html", "setup.html", "setup-verify.html", "store-setup.html", "storefront.html"]);
 
 function isSellerOnboardingPath() {
+  if (location.pathname.endsWith("/")) return true;
   const page = location.pathname.split("/").filter(Boolean).pop() || "index.html";
   return SELLER_ONBOARDING_PAGES.has(page);
 }
