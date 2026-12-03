@@ -3,8 +3,9 @@ const SUPABASE_KEY = "sb_publishable_2TEqZv-NBM9n5knU46ngqA_wqO3V1uf";
 const MODULE_KEY = "seller_dashboard";
 const SESSION_KEYS = ["zune-seller-portal-auth","sb-rpkogiieegqgxqbzwxwo-auth-token"];
 
-const SELLER_APPLICATION_URL = "https://mrnehemiah.github.io/Z-marketing-/seller-application.html";
+const SELLER_APPLICATION_URL = "https://mrnehemiah.github.io/seller-application.html";
 const SELLER_ONBOARDING_PAGES = new Set(["index.html", "setup.html", "setup-verify.html", "store-setup.html", "storefront.html"]);
+
 
 function isSellerOnboardingPath() {
   if (location.pathname.endsWith("/")) return true;
