@@ -43,3 +43,14 @@
 .login-loading-scene strong{font:800 16px Manrope}.login-loading-scene small{font-size:9px;letter-spacing:2px;color:#7d9b89}
 @media(max-width:480px){.login-page{padding:18px 14px 18px}.seller-brand-image{width:min(265px,72vw);max-height:125px}.brand-lockup{margin-bottom:12px}.floating-card{animation:none}.orb-one{width:76px;height:76px;left:-20px;top:12%}.orb-two{width:52px;height:52px;right:-10px;top:28%}.orb-three{width:35px;height:35px;left:4%;bottom:13%}}
 @media(prefers-reduced-motion:reduce){.ambient-orb,.seller-brand-image,.brand-lockup,.floating-card,.status-motion-icon,.loading-scene-orbit,.loading-scene-orbit span{animation:none!important}}
+
+
+/* Agreed Open Store card: a dedicated dimensional storefront icon */
+.path-icon{position:relative;width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#f4fff7 0%,#dcefe3 100%);color:#087f5b;box-shadow:5px 6px 12px #174a3218,-3px -3px 8px #fff,inset 0 1px 0 #fff;transform:translateZ(0)}
+.path-icon::after{content:"";position:absolute;inset:5px;border-radius:9px;border:1px solid #ffffffb8;pointer-events:none}
+.path-icon svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(1px 2px 1px #07583f20)}
+.path-apply{align-items:center;gap:13px}
+.path-apply .path-copy{flex:1}
+.path-apply .path-copy a{padding:8px 11px;border-radius:9px;background:linear-gradient(135deg,#eaf6ef,#dcefe3);box-shadow:0 3px 0 #c4dfce,0 6px 12px #174a320d}
+.path-apply .path-copy a:active{transform:translateY(2px);box-shadow:0 1px 0 #c4dfce}
+@media(max-width:480px){.path-icon{width:39px;height:39px}.path-icon svg{width:22px;height:22px}}
