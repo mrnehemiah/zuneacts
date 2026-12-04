@@ -13,27 +13,24 @@ await enforceZuneServiceAccess();
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="login.css?v=20261204-compact-card-v1">
 <link rel="stylesheet" href="premium-3d.css?v=20261122-global-3d-1">
+<link rel="stylesheet" href="login.css?v=20261204-compact-card-v1">
 </head>
 <body>
 <main class="login-page compact-login-page">
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
   <div class="ambient-orb orb-one" aria-hidden="true"></div><div class="ambient-orb orb-two" aria-hidden="true"></div><div class="ambient-orb orb-three" aria-hidden="true"></div>
-
   <section class="login-card compact-login-card" aria-labelledby="loginTitle">
     <div class="compact-card-header">
       <div class="compact-brand-mark" aria-hidden="true">Z</div>
       <div class="compact-brand-copy"><span>ZUNE</span><small>SELLER PORTAL</small></div>
       <div class="language-switch" aria-label="Language"><button type="button" class="lang-btn active" data-lang="sw">SW</button><span></span><button type="button" class="lang-btn" data-lang="en">EN</button></div>
     </div>
-
     <div class="card-heading compact-card-heading">
       <p class="eyebrow">SELLER ACCESS</p>
       <h1 id="loginTitle">Karibu tena</h1>
       <p class="subtitle" id="loginSubtitle">Andika jina la duka lako ili kuendelea.</p>
     </div>
-
     <form id="storeLookupForm" novalidate>
       <label for="storeName">Jina la duka</label>
       <div class="field">
@@ -52,7 +49,6 @@ await enforceZuneServiceAccess();
       <div id="statusMotion" class="status-motion" hidden aria-live="polite"><span class="status-motion-icon">✦</span><span id="statusMotionText"></span></div>
       <button class="submit-button compact-submit-button" type="submit" id="continueButton"><span id="continueLabel">ENDELEA</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
     </form>
-
     <section id="openStorePanel" class="path-card path-apply compact-open-store" hidden>
       <span class="path-icon" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><path d="M4 13.2 6.4 5h19.2l2.4 8.2v2.1a3.4 3.4 0 0 1-5.7 2.5 3.4 3.4 0 0 1-4.9 0 3.4 3.4 0 0 1-4.9 0 3.4 3.4 0 0 1-5.7-2.5v-2.1Z"/><path d="M7.2 17.1V27h17.6v-9.9M12 27v-6.5h8V27M4.5 13.2h23"/></svg></span>
       <div class="path-copy"><strong id="openStoreTitle">Huna duka la ZUNE?</strong><p id="openStoreText">Tuma maombi ya kufungua duka kupitia ZUNE Marketplace.</p>
@@ -60,7 +56,6 @@ await enforceZuneServiceAccess();
     </section>
     <div class="compact-card-footnote"><span class="compact-footnote-dot"></span> Secure seller sign-in</div>
   </section>
-
   <div class="login-loading-scene" id="loginLoadingScene" hidden role="status" aria-live="polite"><div class="loading-scene-orbit"><span></span><span></span><span></span><b> Z </b></div><strong id="loadingSceneText">Signing you in…</strong><small>ZUNE SELLER PORTAL</small></div>
   <footer class="page-footer compact-page-footer"><span>© 2026 ZUNE</span><a href="https://whatsapp.com/channel/0029Vb98cx12v1J0skZQ5K36" target="_blank" rel="noopener">Unahitaji msaada?</a></footer>
 </main>
