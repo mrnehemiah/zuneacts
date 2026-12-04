@@ -1,0 +1,87 @@
+/* ZUNE Seller Portal — compact add-on
+   Load AFTER login.css. Styles the "compact-*" parts of seller-login.html
+   in the same green glass look as your existing CSS. */
+
+/* [hidden] must win over display:flex on cards */
+.path-card[hidden], #passwordPanel[hidden], #openStorePanel[hidden] { display: none !important; }
+
+.compact-login-page { padding: 22px 16px 18px; }
+
+/* Glass card (same look as .login-card.floating-card, without needing that class) */
+.compact-login-card {
+  position: relative; z-index: 1;
+  width: min(100%, 420px);
+  padding: 22px clamp(18px, 5vw, 28px) 18px;
+  border-radius: 24px;
+  overflow: hidden;
+  background: linear-gradient(145deg, rgba(255,255,255,.58), rgba(255,255,255,.25));
+  border: 1px solid rgba(255,255,255,.78);
+  box-shadow: 0 28px 80px rgba(20,76,49,.16), inset 0 1px 0 rgba(255,255,255,.92), inset 0 -1px 0 rgba(255,255,255,.2);
+  -webkit-backdrop-filter: blur(28px) saturate(155%);
+  backdrop-filter: blur(28px) saturate(155%);
+  animation: cardFloat 7s ease-in-out infinite;
+}
+.compact-login-card::before {
+  content: ""; position: absolute; inset: 0 0 auto; height: 42%;
+  background: linear-gradient(120deg, rgba(255,255,255,.36), transparent 72%);
+  border-radius: inherit; pointer-events: none;
+}
+.compact-login-card > * { position: relative; z-index: 1; }
+
+/* Header: round logo + name + language switch */
+.compact-card-header { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+
+.compact-brand-mark {
+  flex: none; width: 46px; height: 46px;
+  display: grid; place-items: center;
+  border-radius: 50%; overflow: hidden;
+  background: #fff;
+  border: 1px solid rgba(255,255,255,.9);
+  box-shadow: 6px 8px 16px rgba(29,83,52,.16), 0 0 0 2px rgba(8,127,91,.18), inset 0 1px 0 #fff;
+  color: #087f5b; font: 800 20px Manrope, sans-serif;
+}
+.compact-brand-mark img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+
+.compact-brand-copy { display: flex; flex-direction: column; line-height: 1.1; min-width: 0; }
+.compact-brand-copy span { font: 800 16px Manrope, sans-serif; letter-spacing: 1.5px; color: #153c2a; }
+.compact-brand-copy small { margin-top: 4px; font-size: 9px; font-weight: 800; letter-spacing: 2.4px; color: #3d7656; }
+
+.compact-card-header .language-switch { margin-left: auto; }
+
+/* Heading + form spacing */
+.compact-card-heading { margin-bottom: 4px; }
+.compact-card-heading .subtitle { margin-bottom: 18px; }
+.compact-login-card .field { margin-bottom: 14px; }
+.link-button { display: inline-block; text-decoration: none; }
+.link-button:hover { text-decoration: underline; }
+.compact-submit-button { margin-top: 4px; }
+
+/* "Open a store" panel */
+.compact-open-store { margin-top: 16px; }
+
+/* Footnote */
+.compact-card-footnote {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  margin-top: 16px; padding-top: 14px;
+  border-top: 1px solid rgba(255,255,255,.65);
+  font-size: 10px; color: #64816f;
+}
+.compact-footnote-dot { width: 7px; height: 7px; border-radius: 50%; background: #13a274; box-shadow: 0 0 0 4px rgba(19,162,116,.2); }
+
+.compact-page-footer { width: min(100%, 420px); margin-top: 14px; }
+
+/* Loading scene: logo in the centre of the orbit */
+.loading-scene-orbit b {
+  width: 62px; height: 62px;
+  display: grid; place-items: center;
+  border-radius: 50%; overflow: hidden;
+  background: #fff;
+  box-shadow: 5px 7px 16px rgba(29,83,52,.2), inset 0 1px 0 #fff;
+}
+.loading-scene-orbit b img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+
+@media (max-width: 480px) {
+  .compact-login-page { padding: 16px 12px 14px; }
+  .compact-login-card { border-radius: 22px; animation: none; }
+}
+@media (prefers-reduced-motion: reduce) { .compact-login-card { animation: none !important; } }
