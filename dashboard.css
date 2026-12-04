@@ -67,3 +67,30 @@
 .nav-link.active{background:linear-gradient(110deg,#174b39,#103b2e);box-shadow:inset 3px 3px 7px rgba(0,0,0,.18),inset -1px -1px 4px rgba(255,255,255,.06),0 5px 12px rgba(0,0,0,.12)}
 @media(max-width:700px){.store-banner{box-shadow:0 10px 0 -6px rgba(4,47,34,.16),0 14px 25px rgba(5,58,41,.2),inset 0 1px 0 rgba(255,255,255,.25)}.stat-card{box-shadow:5px 6px 13px rgba(14,57,39,.085),-3px -3px 9px #fff,inset 0 1px 0 #fff}.stat-card:hover,.quick-card:hover{transform:translateY(-2px)}.stat-icon,.quick-card>span{width:36px;height:36px;border-radius:11px}}
 @media(prefers-reduced-motion:reduce){.stat-card,.quick-card,.store-banner{transform:none!important}}
+
+/* ZUNE Seller Workspace — welcome scene, profile hero and 3D touch surfaces */
+.seller-welcome-scene{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:radial-gradient(ellipse at 50% 40%,#e6f5eb 0%,#f7fbf8 58%,#fff 100%);color:#174b36;animation:welcomeSceneIn .45s ease both}
+.seller-welcome-scene[hidden]{display:none}
+@keyframes welcomeSceneIn{from{opacity:0}to{opacity:1}}
+.welcome-3d-store{position:relative;width:154px;height:132px;margin-bottom:22px;perspective:500px;animation:welcomeStoreFloat 2.8s ease-in-out infinite}
+.welcome-store-roof{position:absolute;left:20px;top:15px;width:114px;height:45px;border-radius:13px 13px 7px 7px;background:linear-gradient(145deg,#25a879,#07583f);transform:rotateX(48deg) rotateZ(-2deg);box-shadow:8px 12px 17px #07583f32,inset 0 2px 0 #ffffff75}
+.welcome-store-front{position:absolute;left:31px;top:50px;width:92px;height:68px;border-radius:9px 9px 15px 15px;background:linear-gradient(145deg,#fff,#dceee2);border:1px solid #c7dfd0;display:grid;place-items:center;transform:rotateY(-9deg);box-shadow:9px 13px 20px #174a3222,inset 0 2px 0 #fff}
+.welcome-store-front b{font:800 35px Manrope;color:#0b805d;text-shadow:2px 3px 4px #174a3220}
+.welcome-store-orb{position:absolute;border-radius:50%;background:linear-gradient(145deg,#fff,#bde5cb);box-shadow:5px 7px 13px #174a3220}
+.welcome-store-orb.orb-a{width:19px;height:19px;right:5px;top:33px;animation:welcomeOrb 2.1s ease-in-out infinite}
+.welcome-store-orb.orb-b{width:12px;height:12px;left:6px;bottom:14px;animation:welcomeOrb 2.4s ease-in-out infinite reverse}
+@keyframes welcomeStoreFloat{50%{transform:translateY(-9px) rotateY(6deg)}}
+@keyframes welcomeOrb{50%{transform:translateY(-10px) scale(1.12)}}
+.welcome-scene-eyebrow{font-size:9px;font-weight:800;letter-spacing:2px;color:#168568;margin:0 0 8px}
+.seller-welcome-scene h2{font:800 clamp(22px,5vw,30px) Manrope;margin:0;color:#073f32}
+.seller-welcome-scene>p:last-child{font-size:12px;color:#718079;margin:9px 0 0}
+.seller-hero-mark{position:relative;overflow:visible}
+.hero-mark-orbit{position:absolute;inset:-7px;border:1px solid #ffffff55;border-radius:18px;transform:rotate(-12deg);animation:heroOrbit 5s ease-in-out infinite}
+@keyframes heroOrbit{50%{transform:rotate(12deg) scale(1.07)}}
+.store-banner{position:relative;overflow:hidden;min-height:116px}
+.store-banner:after{content:"";position:absolute;width:190px;height:190px;right:7%;top:-105px;border-radius:50%;border:1px solid #ffffff20;box-shadow:0 0 0 17px #ffffff09,0 0 0 34px #ffffff06;pointer-events:none}
+.store-banner-copy{position:relative;z-index:1}
+.stats-grid .stat-card{transform-style:preserve-3d}
+.bottom-nav .bottom-link{transition:transform .2s ease,color .2s ease}
+.bottom-nav .bottom-link:active{transform:translateY(-3px) scale(.97)}
+@media(prefers-reduced-motion:reduce){.welcome-3d-store,.welcome-store-orb,.hero-mark-orbit{animation:none!important}}
