@@ -22,7 +22,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for file in login.js setup.js setup-verify.js analytics.js inventory.js customers.js seller-performance.js messages.js coupons.js deliveries.js live-studio.js store-tools-core.js more.js; do
+          for file in login.js dashboard.js setup.js setup-verify.js analytics.js inventory.js customers.js seller-performance.js messages.js coupons.js deliveries.js live-studio.js store-tools-core.js more.js; do
             if [[ -f "$file" ]]; then
               echo "Checking $file"
               node --input-type=module --check < "$file"
