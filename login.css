@@ -235,3 +235,46 @@
   .login-card.floating-card{border-radius:27px}
 }
 @media(prefers-reduced-motion:reduce){.ambient-orb{animation:none!important}}
+
+
+/* Fresh compact login-card composition — intentionally replaces the previous card layout */
+.compact-login-page{min-height:100svh;justify-content:center;gap:0;padding:34px 18px 20px;background:linear-gradient(145deg,#dce6e4 0%,#e8eee8 52%,#d5e1df 100%)}
+.compact-login-card{width:min(100%,390px);padding:25px 27px 18px;border-radius:23px;background:#fbfcfa;border:1px solid rgba(255,255,255,.96);box-shadow:0 22px 58px rgba(42,57,42,.16),0 3px 9px rgba(42,57,42,.05);-webkit-backdrop-filter:none;backdrop-filter:none;overflow:visible;animation:compactCardEnter .65s cubic-bezier(.2,.8,.2,1) both}
+.compact-login-card::before{display:none!important}
+@keyframes compactCardEnter{from{opacity:0;transform:translateY(18px) scale(.975)}to{opacity:1;transform:translateY(0) scale(1)}}
+.compact-card-header{display:flex;align-items:center;gap:10px;margin-bottom:29px}
+.compact-brand-mark{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(145deg,#a9bd82,#71884d);color:#fff;font:800 21px Manrope;box-shadow:0 4px 0 #647b43,0 8px 15px rgba(78,98,54,.2)}
+.compact-brand-copy{display:flex;flex-direction:column;gap:2px}
+.compact-brand-copy span{font:800 14px Manrope;letter-spacing:1.5px;color:#304332}
+.compact-brand-copy small{font:700 8px "DM Sans";letter-spacing:1.5px;color:#8a9688}
+.compact-card-header .language-switch{margin-left:auto;padding:3px;background:#f1f4ef;border:1px solid #e7ece4;box-shadow:none}
+.compact-card-header .lang-btn{font-size:9px;padding:5px 8px}
+.compact-card-header .lang-btn.active{background:#fff;color:#526c3e;box-shadow:0 1px 4px rgba(43,62,38,.1)}
+.compact-card-heading .eyebrow{font-size:9px;letter-spacing:1.8px;color:#82916b;margin-bottom:7px}
+.compact-card-heading h1{font:800 25px/1.2 Manrope;letter-spacing:-.8px;color:#2e3d30;margin:0 0 7px}
+.compact-card-heading .subtitle{font-size:12px;line-height:1.55;color:#899389;margin:0 0 23px}
+.compact-login-card label{font-size:11px;color:#4d5d4d;margin-bottom:7px}
+.compact-login-card .field{height:49px;margin-bottom:16px;padding:0 12px;border:1px solid #e1e8de;border-radius:11px;background:#f4f7f1;box-shadow:none;backdrop-filter:none}
+.compact-login-card .field:focus-within{background:#fff;border-color:#9baa7b;box-shadow:0 0 0 3px rgba(135,158,94,.12)}
+.compact-login-card .field>svg{width:17px;height:17px;stroke:#87947a}
+.compact-login-card .field input{font-size:12px;color:#344333}
+.compact-login-card .field input::placeholder{color:#a2aca0}
+.compact-login-card .password-row .link-button{font-size:10px;color:#72874e}
+.compact-login-card .eye-button svg{stroke:#84917e}
+.compact-submit-button{height:49px;border-radius:11px;background:#71884d;color:#fff;border:0;box-shadow:0 4px 0 #596f3b,0 9px 18px rgba(82,105,57,.16);font-size:11px}
+.compact-submit-button:hover{background:#7c9456;box-shadow:0 5px 0 #596f3b,0 12px 20px rgba(82,105,57,.2)}
+.compact-login-card .path-card{margin-top:14px;padding:13px;border-radius:13px;background:#f5f7f1;border:1px solid #e7ecdf;box-shadow:none;backdrop-filter:none}
+.compact-login-card .path-icon{width:34px;height:34px;border-radius:10px;background:#e7eddb;box-shadow:none}
+.compact-login-card .path-icon::after{display:none}
+.compact-login-card .path-copy strong{font-size:11px;color:#45563b}
+.compact-login-card .path-copy p{font-size:10px;color:#899184}
+.compact-login-card .path-apply .path-copy a{padding:7px 9px;background:#e7eddb;border:0;box-shadow:none;font-size:9px}
+.compact-card-footnote{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:18px;padding-top:13px;border-top:1px solid #edf0e9;color:#9aa295;font-size:9px;letter-spacing:.2px}
+.compact-footnote-dot{width:6px;height:6px;border-radius:50%;background:#8da56a;box-shadow:0 0 0 3px #8da56a20}
+.compact-page-footer{width:min(100%,390px);margin-top:17px;color:#778477;font-size:10px}
+.compact-page-footer a{color:#687b54}
+.compact-login-page .orb-one{width:178px;height:178px;left:8%;top:8%}
+.compact-login-page .orb-two{width:132px;height:132px;right:9%;top:17%}
+.compact-login-page .orb-three{width:104px;height:104px;left:14%;bottom:9%}
+@media(max-width:600px){.compact-login-page{padding:25px 17px 18px}.compact-login-card{width:min(100%,365px);padding:22px 21px 16px;border-radius:21px}.compact-card-header{margin-bottom:25px}.compact-login-page .orb-one{width:112px;height:112px;left:-24px;top:8%}.compact-login-page .orb-two{width:86px;height:86px;right:-17px;top:18%}.compact-login-page .orb-three{width:66px;height:66px;left:3%;bottom:8%}}
+@media(prefers-reduced-motion:reduce){.compact-login-card{animation:none}}
