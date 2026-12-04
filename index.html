@@ -13,17 +13,15 @@ await enforceZuneServiceAccess();
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="login.css?v=20261204-store-login-v2">
+<link rel="stylesheet" href="login.css?v=20261204-seller-premium-v1">
 <link rel="stylesheet" href="premium-3d.css?v=20261122-global-3d-1">
 </head>
 <body>
 <main class="login-page">
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
-  <header class="brand-lockup" aria-label="ZUNE">
-    <div class="circle-logo"><span class="logo-letter">Z</span><span class="logo-letter">U</span><span class="logo-letter">N</span><span class="logo-letter">E</span></div>
-    <span class="portal-label">SELLER PORTAL</span>
-  </header>
-  <section class="login-card" aria-labelledby="loginTitle">
+  <div class="ambient-orb orb-one" aria-hidden="true"></div><div class="ambient-orb orb-two" aria-hidden="true"></div><div class="ambient-orb orb-three" aria-hidden="true"></div>
+  <header class="brand-lockup" aria-label="ZUNE Sellers"><img class="seller-brand-image" src="./sellers-logo.svg" alt="SELLERS" width="310" height="195"><span class="portal-label">ZUNE SELLER PORTAL</span></header>
+  <section class="login-card floating-card" aria-labelledby="loginTitle">
     <div class="card-topline">
       <div class="secure-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5 19 7v5.2c0 4.2-2.8 7.1-7 8.8-4.2-1.7-7-4.6-7-8.8V7l7-3.5Z"/><path d="m9 12 2 2 4-4"/></svg></div>
       <div class="language-switch" aria-label="Language"><button type="button" class="lang-btn active" data-lang="sw">SW</button><span></span><button type="button" class="lang-btn" data-lang="en">EN</button></div>
@@ -48,6 +46,7 @@ await enforceZuneServiceAccess();
         </div>
       </div>
       <p id="formMessage" class="form-message" role="status" aria-live="polite"></p>
+      <div id="statusMotion" class="status-motion" hidden aria-live="polite"><span class="status-motion-icon">✦</span><span id="statusMotionText"></span></div>
       <button class="submit-button" type="submit" id="continueButton"><span id="continueLabel">ENDELEA</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
     </form>
     <section id="openStorePanel" class="path-card path-apply" hidden>
@@ -56,8 +55,9 @@ await enforceZuneServiceAccess();
       <a href="https://mrnehemiah.github.io/Z-marketing-/seller-application.html" id="openStoreLink">FUNGUA DUKA <span aria-hidden="true">↗</span></a></div>
     </section>
   </section>
+  <div class="login-loading-scene" id="loginLoadingScene" hidden role="status" aria-live="polite"><div class="loading-scene-orbit"><span></span><span></span><span></span><b> Z </b></div><strong id="loadingSceneText">Signing you in…</strong><small>ZUNE SELLER PORTAL</small></div>
   <footer class="page-footer"><span>© 2026 ZUNE</span><a href="https://whatsapp.com/channel/0029Vb98cx12v1J0skZQ5K36" target="_blank" rel="noopener">Unahitaji msaada?</a></footer>
 </main>
-<script type="module" src="./login.js?v=20261204-store-login-v2"></script>
+<script type="module" src="./login.js?v=20261204-seller-premium-v1"></script>
 </body>
 </html>

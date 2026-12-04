@@ -6,3 +6,40 @@
 .account-login-toggle{display:block;width:100%;margin:13px 0 0;padding:12px 10px;border:1px solid #dcebe1;border-radius:12px;background:#f5faf6;color:#087f5b;font:700 11px/1.5 "DM Sans";cursor:pointer;transition:background .2s,border-color .2s}.account-login-toggle:hover{background:#eaf6ef;border-color:#bcdcc8}.account-login-toggle.secondary{margin-top:10px;background:transparent}.account-login-form[hidden],#storeLoginForm[hidden],.account-login-toggle[hidden]{display:none!important}.account-login-heading{margin:0 0 15px;color:#087f5b;font:800 11px Manrope;letter-spacing:1.2px}
 
 .onboarding-paths{display:grid;gap:10px;text-align:left;padding-top:16px}.path-card{display:flex;align-items:flex-start;gap:12px;padding:13px;border:1px solid #e5eee8;border-radius:15px;background:linear-gradient(145deg,#fbfefc,#f4f9f6);transition:transform .2s,border-color .2s,box-shadow .2s}.path-card:hover{transform:translateY(-1px);border-color:#cce4d5;box-shadow:0 8px 20px #174a320b}.path-create{background:linear-gradient(145deg,#f0f8f3,#f8fbf9)}.path-icon{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:10px;background:#e1f2e7;color:#087f5b;font-size:17px;font-weight:900}.path-copy{min-width:0}.path-copy strong{display:block;color:#234b38;font:800 11px Manrope;line-height:1.4}.path-copy p{margin:4px 0 0;color:#72847a;font-size:10px;line-height:1.55}.path-copy a{display:inline-flex;align-items:center;gap:6px;margin-top:8px;color:#087f5b;text-decoration:none;font:800 9px Manrope;letter-spacing:.55px}.path-copy a:hover{text-decoration:underline}.path-copy a span{font-size:13px}@media(max-width:480px){.onboarding-paths{gap:8px}.path-card{padding:12px;border-radius:13px}}
+
+/* ZUNE Seller Portal — Minimal Premium + soft 3D */
+:root{--green:#087f5b;--deep:#07583f;--line:#e3ebe6}
+.login-page{isolation:isolate;background:radial-gradient(ellipse at 50% 10%,#e9f7ee 0%,transparent 42%),linear-gradient(145deg,#fbfdfb 0%,#f0f7f2 100%);padding-top:26px}
+.ambient{opacity:.65}
+.ambient-orb{position:absolute;z-index:0;pointer-events:none;border-radius:32% 68% 58% 42%;filter:blur(.2px);transform-style:preserve-3d;animation:orbFloat 8s ease-in-out infinite}
+.orb-one{width:112px;height:112px;top:10%;left:8%;background:linear-gradient(145deg,#fff,#dcefe3);box-shadow:14px 18px 28px #1b62401c,inset 3px 3px 9px #fff}
+.orb-two{width:74px;height:74px;right:9%;top:22%;background:linear-gradient(145deg,#c9ead5,#fff);border-radius:50%;animation-delay:-2.5s;box-shadow:9px 12px 22px #1b62401a}
+.orb-three{width:54px;height:54px;left:13%;bottom:16%;background:linear-gradient(145deg,#fff,#d6e9dc);animation-delay:-4s;box-shadow:8px 10px 20px #1b62401a}
+@keyframes orbFloat{0%,100%{transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(0,-13px,18px) rotate(8deg)}}
+.brand-lockup{margin-bottom:16px;gap:5px;animation:brandReveal .9s cubic-bezier(.2,.8,.2,1) both}
+.seller-brand-image{display:block;width:min(310px,70vw);height:auto;max-height:145px;object-fit:contain;filter:drop-shadow(0 12px 14px #40206a17);animation:logoPremium 1.3s ease-out both}
+@keyframes logoPremium{0%{opacity:0;transform:translateY(12px) scale(.92) rotateX(12deg)}100%{opacity:1;transform:translateY(0) scale(1) rotateX(0)}}
+@keyframes brandReveal{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+.portal-label{letter-spacing:2.4px;color:#4c8066}
+.floating-card{border:1px solid #e2eee5;box-shadow:0 28px 65px #174a3218,0 8px 20px #174a320d,inset 0 1px 0 #fff;transform:translateZ(0);animation:cardFloat 7s ease-in-out infinite}
+@keyframes cardFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.field{border-radius:15px;background:linear-gradient(145deg,#fff,#f9fcfa);box-shadow:inset 2px 2px 5px #174a3208,inset -2px -2px 5px #fff,0 3px 8px #174a3207}
+.submit-button{border-radius:15px;background:linear-gradient(135deg,#0b805d,#13a274);box-shadow:0 5px 0 #07583f,0 13px 24px #087f5b29,inset 0 1px 0 #ffffff55;transform:translateY(-1px)}
+.submit-button:hover{transform:translateY(-3px);box-shadow:0 7px 0 #07583f,0 16px 28px #087f5b32}
+.path-card{border-radius:17px;background:linear-gradient(145deg,#fff,#f1f8f3);box-shadow:6px 8px 16px #174a320c,-3px -3px 9px #fff}
+.status-motion{display:flex;align-items:center;gap:10px;padding:12px 13px;margin:0 0 13px;border-radius:13px;background:linear-gradient(145deg,#f2faf4,#fff);border:1px solid #dceee1;color:#286b4c;font-size:11px;animation:statusIn .35s ease both}
+.status-motion[hidden]{display:none}
+.status-motion-icon{display:grid;place-items:center;width:27px;height:27px;border-radius:9px;background:#dff1e5;color:#087f5b;box-shadow:3px 4px 8px #174a3215;font-size:16px;animation:statusPulse 1.8s ease-in-out infinite}
+@keyframes statusIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@keyframes statusPulse{50%{transform:scale(1.09) rotate(8deg)}}
+.login-loading-scene{position:fixed;inset:0;z-index:20;background:rgba(246,251,247,.94);backdrop-filter:blur(12px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#15583f}
+.login-loading-scene[hidden]{display:none}
+.loading-scene-orbit{width:112px;height:112px;position:relative;display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,#fff,#e2f1e7);box-shadow:10px 13px 25px #174a3220,-6px -6px 18px #fff,inset 0 1px 0 #fff;animation:sceneBob 1.8s ease-in-out infinite}
+.loading-scene-orbit b{font:800 38px Manrope;color:#087f5b}
+.loading-scene-orbit span{position:absolute;width:12px;height:12px;border-radius:50%;background:#8bd2a8;box-shadow:0 0 0 5px #8bd2a82b;animation:orbit 2.2s linear infinite}
+.loading-scene-orbit span:nth-child(1){top:2px;left:50%}.loading-scene-orbit span:nth-child(2){right:7px;bottom:20px;animation-delay:-.7s}.loading-scene-orbit span:nth-child(3){left:8px;bottom:20px;animation-delay:-1.4s}
+@keyframes orbit{to{transform:rotate(360deg) translateX(43px) rotate(-360deg)}}
+@keyframes sceneBob{50%{transform:translateY(-9px) rotateY(12deg)}}
+.login-loading-scene strong{font:800 16px Manrope}.login-loading-scene small{font-size:9px;letter-spacing:2px;color:#7d9b89}
+@media(max-width:480px){.login-page{padding:18px 14px 18px}.seller-brand-image{width:min(265px,72vw);max-height:125px}.brand-lockup{margin-bottom:12px}.floating-card{animation:none}.orb-one{width:76px;height:76px;left:-20px;top:12%}.orb-two{width:52px;height:52px;right:-10px;top:28%}.orb-three{width:35px;height:35px;left:4%;bottom:13%}}
+@media(prefers-reduced-motion:reduce){.ambient-orb,.seller-brand-image,.brand-lockup,.floating-card,.status-motion-icon,.loading-scene-orbit,.loading-scene-orbit span{animation:none!important}}
