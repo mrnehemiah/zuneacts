@@ -130,7 +130,7 @@ Deno.serve(async (req: Request) => {
       if (!await rateAllowed(action, storeName, req)) return reply(429, { ok: false, error: "Umejaribu mara nyingi. Subiri dakika 15." });
       const token = String(body.otp || "").trim();
       const password = String(body.password || "");
-      if (!/^\\d{8}$/.test(token)) return reply(400, { ok: false, error: "Weka OTP yenye tarakimu 8." });
+      if (!/^\d{8}$/.test(token)) return reply(400, { ok: false, error: "Weka OTP yenye tarakimu 8." });
       if (password.length < 8 || password.length > 128) return reply(400, { ok: false, error: "Seller Password lazima iwe na angalau herufi 8." });
       const target = await setupInfo(storeName);
       if (!target?.owner_email || !await emailMatchesOwner(target) || !await verifyOwnerOtp(target.owner_email, token, target.owner_id)) {
