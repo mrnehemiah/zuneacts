@@ -3,6 +3,105 @@ const SUPABASE_KEY = "sb_publishable_2TEqZv-NBM9n5knU46ngqA_wqO3V1uf";
 const MODULE_KEY = "seller_dashboard";
 const SESSION_KEYS = ["zune-seller-portal-auth","sb-rpkogiieegqgxqbzwxwo-auth-token"];
 
+const SELLER_APPLICATION_URL = "https://mrnehemiah.github.io/seller-application.html";
+const SELLER_ONBOARDING_PAGES = new Set(["index.html", "setup.html", "setup-verify.html", "store-setup.html", "storefront.html"]);
+
+
+function isSellerOnboardingPath() {
+  if (location.pathname.endsWith("/")) return true;
+  const page = location.pathname.split("/").filter(Boolean).pop() || "index.html";
+  return SELLER_ONBOARDING_PAGES.has(page);
+}
+
+async function sellerRpc(name, token) {
+  const response = await fetch(SUPABASE_URL + "/rest/v1/rpc/" + encodeURIComponent(name), {
+    method: "POST",
+    headers: { apikey: SUPABASE_KEY, Authorization: "Bearer " + token, "Content-Type": "application/json" },
+    body: "{}",
+    cache: "no-store"
+  });
+  if (!response.ok) {
+    const error = new Error("Seller authorization check failed (" + response.status + ")");
+    error.status = response.status;
+    throw error;
+  }
+  return response.json();
+}
+
+function showSellerAccessScreen(kind = "unauthorized") {
+  const en = (() => { try { return localStorage.getItem("zune-seller-language") === "en"; } catch (_) { return false; } })();
+  const copy = {
+    unauthorized: en
+      ? ["Seller access restricted", "You are not approved as a ZUNE Seller. Submit a seller application through ZUNE Marketplace. You can access the Seller Dashboard after Admin approves your application."]
+      : ["Huna ruhusa ya kuingia", "Hujathibitishwa kuwa seller wa ZUNE. Tafadhali tuma ombi la kuwa seller kupitia ZUNE Marketplace. Utaweza kutumia Seller Dashboard baada ya Admin kuidhinisha ombi lako."],
+    pending: en
+      ? ["Application under review", "Your seller application is still awaiting Admin approval. The Seller Dashboard will open once your application is approved."]
+      : ["Ombi lako linasubiri", "Ombi lako la kuwa seller bado linasubiri uthibitisho wa Admin. Seller Dashboard itafunguka baada ya ombi lako kuidhinishwa."],
+    rejected: en
+      ? ["Seller application not approved", "Your seller application has not been approved. You may review or submit your request through ZUNE Marketplace."]
+      : ["Ombi halijaidhinishwa", "Ombi lako la kuwa seller halijaidhinishwa. Unaweza kupitia au kutuma ombi lako kupitia ZUNE Marketplace."],
+    failure: en
+      ? ["We could not verify seller access", "Access is blocked for your protection because ZUNE could not verify your seller approval. Check your connection and try again."]
+      : ["Imeshindikana kuthibitisha ruhusa", "Ufikiaji umezuiwa kwa usalama wako kwa sababu mfumo haukuweza kuthibitisha idhini yako ya seller. Hakikisha intaneti ipo kisha ujaribu tena."]
+  }[kind];
+  const title = copy[0], message = copy[1];
+  const applyLabel = en ? "APPLY TO BECOME A SELLER" : "OMBA KUWA SELLER";
+  const retryLabel = en ? "TRY AGAIN" : "JARIBU TENA";
+  document.documentElement.innerHTML = `<head>
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <meta name="theme-color" content="#f5f8f6"><title>ZUNE · Seller Access</title>
+    <style>
+      *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:22px;background:radial-gradient(ellipse at 50% 0%,#e7f4ec,#f6f8f6 68%);color:#18382d;font-family:Inter,"DM Sans",system-ui,sans-serif}
+      .card{width:min(100%,470px);padding:clamp(24px,6vw,38px);text-align:center;border:1px solid #dce9e0;border-radius:26px;background:linear-gradient(145deg,#fff,#f9fcfa);box-shadow:0 24px 70px #123d2414}
+      .logo{width:58px;height:58px;margin:0 auto 18px;display:grid;place-items:center;border-radius:18px;background:linear-gradient(145deg,#0c7654,#064331);color:#fff;font-size:26px;font-weight:1000;box-shadow:0 10px 24px #07513f30}
+      .tag{display:inline-flex;padding:8px 12px;border:1px solid #d5e8dc;border-radius:30px;background:#eff8f2;color:#176447;font-size:10px;font-weight:900;letter-spacing:1.2px}
+      h1{font-size:clamp(24px,6vw,31px);line-height:1.2;margin:18px 0 10px}.desc{font-size:14px;line-height:1.8;color:#617269;margin:0 auto 20px}
+      .apply{display:flex;min-height:50px;align-items:center;justify-content:center;padding:0 20px;border-radius:13px;background:linear-gradient(135deg,#0b7955,#07513f);color:#fff;text-decoration:none;font-size:12px;font-weight:900;letter-spacing:.4px;box-shadow:0 10px 22px #07513f22}
+      .retry{display:inline-block;margin-top:16px;color:#557065;text-decoration:none;font-size:12px;font-weight:800}
+      .foot{margin-top:24px;color:#91a098;font-size:10px;letter-spacing:1.3px;font-weight:800}
+    </style></head><body><main class="card"><div class="logo">Z</div>
+    <span class="tag">ZUNE SELLER ACCESS</span><h1>${title}</h1><p class="desc">${message}</p>
+    <a class="apply" href="${SELLER_APPLICATION_URL}">${applyLabel} <span aria-hidden="true">&nbsp;↗</span></a>
+    <a class="retry" href="./index.html">${retryLabel}</a><div class="foot">DUKA LAKO. BIASHARA YAKO.</div></main></body>`;
+  document.documentElement.style.visibility = "visible";
+}
+
+async function enforceSellerAuthorization(token) {
+  if (isSellerOnboardingPath()) return true;
+  if (!token) {
+    showSellerAccessScreen("unauthorized");
+    return false;
+  }
+  try {
+    const owner = await sellerRpc("zune_seller_owner_id", token);
+    if (owner) return true;
+
+    // An approved seller who has not created a store yet must complete the
+    // existing onboarding flow, not enter the seller workspace.
+    const context = await sellerRpc("zune_seller_portal_store_setup_context", token).catch(() => null);
+    const setup = Array.isArray(context) ? context[0] : context;
+    const status = String(setup?.application_status || "").toLowerCase();
+    if (setup && status === "approved" && !setup.store_exists) {
+      location.replace("./store-setup.html");
+      return false;
+    }
+    if (status === "pending" || status === "under_review") {
+      showSellerAccessScreen("pending");
+      return false;
+    }
+    if (status === "rejected") {
+      showSellerAccessScreen("rejected");
+      return false;
+    }
+    showSellerAccessScreen("unauthorized");
+    return false;
+  } catch (error) {
+    console.error("ZUNE seller authorization:", error);
+    showSellerAccessScreen("failure");
+    return false;
+  }
+}
+
 function readSession() {
   for (const key of SESSION_KEYS) {
     try {
@@ -141,6 +240,8 @@ export async function enforceZuneServiceAccess() {
         );
         return false;
       }
+      const sellerAllowed = await enforceSellerAuthorization(token);
+      if (!sellerAllowed) return false;
       document.documentElement.style.visibility = "visible";
       return true;
     } catch (error) {
