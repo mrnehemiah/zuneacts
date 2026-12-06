@@ -1,4 +1,4 @@
-import { enforceZuneServiceAccess } from "./zune-service-guard.js";
+import { enforceZuneServiceAccess } from "./zune-service-guard.js?v=20261206-session-guard-v1";
 await enforceZuneServiceAccess();
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 const SUPABASE_URL="https://rpkogiieegqgxqbzwxwo.supabase.co";
