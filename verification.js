@@ -1,4 +1,4 @@
-import{boot,$,tr}from"./store-tools-core.js";
+import{boot,$,tr}from"./store-tools-core.js?v=20261206-auth-consistency-v2";
 let c,step=0;
 const steps=[...document.querySelectorAll(".wizard-step")];
 const val=id=>$("#"+id).value.trim();

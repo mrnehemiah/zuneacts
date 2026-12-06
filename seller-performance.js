@@ -1,4 +1,4 @@
-import{boot,$,tr}from"./store-tools-core.js";
+import{boot,$,tr}from"./store-tools-core.js?v=20261206-auth-consistency-v2";
 let ctx,products=[],reviews=[];
 const money=n=>"TSh "+Number(n||0).toLocaleString("en-US");
 function message(sw,en,error=false){const m=$("#message");m.textContent=tr(sw,en);m.classList.add("show");m.style.background=error?"#fff0ed":"#eaf5ed";m.style.color=error?"#a13c32":"#176b49"}

@@ -1,4 +1,4 @@
-import { boot, $, tr } from "./store-tools-core.js";
+import { boot, $, tr } from "./store-tools-core.js?v=20261206-auth-consistency-v2";
 
 let ctx, packages = [], campaigns = [];
 const money = value => "TSh " + Number(value || 0).toLocaleString("en-TZ");
