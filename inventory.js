@@ -1,4 +1,4 @@
-import{boot,$,tr}from"./store-tools-core.js";
+import{boot,$,tr}from"./store-tools-core.js?v=20261206-auth-consistency-v2";
 let ctx=null,products=[],variants=[],warehouses=[],balances=[],suppliers=[],purchaseOrders=[],activeBalance=null,busy=false,loading=false;
 const el=id=>$("#"+id),money=n=>"TSh "+Number(n||0).toLocaleString("en-US",{maximumFractionDigits:0}),state=n=>Number(n)<=0?"out":Number(n)<=5?"low":"healthy";
 const safe=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
