@@ -103,13 +103,23 @@ async function enforceSellerAuthorization(token) {
 }
 
 function readSession() {
+  const now = Math.floor(Date.now() / 1000);
+  const candidates = [];
   for (const key of SESSION_KEYS) {
     try {
       const value = JSON.parse(localStorage.getItem(key) || "null");
-      if (value?.access_token) return { key, value };
+      if (!value?.access_token) continue;
+      const expiresAt = Number(value.expires_at || (value.expires_in ? now + Number(value.expires_in) : 0));
+      candidates.push({ key, value, expiresAt });
     } catch (_) {}
   }
-  return null;
+  if (!candidates.length) return null;
+
+  // Prefer a usable, unexpired Supabase session over a stale legacy copy.
+  const usable = candidates.filter(item => !item.expiresAt || item.expiresAt > now + 30);
+  const pool = usable.length ? usable : candidates;
+  pool.sort((a, b) => b.expiresAt - a.expiresAt);
+  return { key: pool[0].key, value: pool[0].value };
 }
 
 async function refreshSession(entry) {
@@ -157,6 +167,9 @@ export async function enforceZuneServiceAccess() {
   document.documentElement.style.visibility = "hidden";
   let sessionEntry = readSession();
   let token = sessionEntry?.value?.access_token || null;
+  // Keep the authenticated seller token separate from the optional public
+  // service-status check, which may be retried anonymously.
+  let sellerToken = token;
   let refreshed = false;
   let anonymousFallback = !token;
 
@@ -167,6 +180,7 @@ export async function enforceZuneServiceAccess() {
     if (next?.value?.access_token) {
       sessionEntry = next;
       token = next.value.access_token;
+      sellerToken = token;
       refreshed = true;
     } else {
       token = null;
@@ -211,6 +225,7 @@ export async function enforceZuneServiceAccess() {
           if (next?.value?.access_token) {
             sessionEntry = next;
             token = next.value.access_token;
+            sellerToken = token;
             continue;
           }
         }
@@ -240,7 +255,7 @@ export async function enforceZuneServiceAccess() {
         );
         return false;
       }
-      const sellerAllowed = await enforceSellerAuthorization(token);
+      const sellerAllowed = await enforceSellerAuthorization(sellerToken);
       if (!sellerAllowed) return false;
       document.documentElement.style.visibility = "visible";
       return true;
