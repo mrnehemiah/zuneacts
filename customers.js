@@ -1,4 +1,4 @@
-import{boot,$,tr}from"./store-tools-core.js";
+import{boot,$,tr}from"./store-tools-core.js?v=20261206-auth-consistency-v2";
 const money=n=>new Intl.NumberFormat("sw-TZ",{style:"currency",currency:"TZS",maximumFractionDigits:0}).format(Number(n)||0);
 let ctx,customers=[];
 function customerSegment(c){if(c.orders>=5||c.sales>=100000)return"vip";if(c.lastOrderAt&&Date.now()-new Date(c.lastOrderAt).getTime()>30*86400000)return"at_risk";if(c.orders>1)return"repeat";return"new"}
