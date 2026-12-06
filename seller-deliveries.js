@@ -1,4 +1,5 @@
 import{createClient}from"https://esm.sh/@supabase/supabase-js@2";
+import{getZuneSellerDeliveryQueue}from"./zune-api-client.js";
 const SUPABASE_URL="https://rpkogiieegqgxqbzwxwo.supabase.co",KEY="sb_publishable_2TEqZv-NBM9n5knU46ngqA_wqO3V1uf";
 const db=createClient(SUPABASE_URL,KEY,{auth:{storageKey:"sb-rpkogiieegqgxqbzwxwo-auth-token",persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
 const $=s=>document.querySelector(s),esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -36,7 +37,7 @@ async function load(){
  try{
  $("#deliveryList").innerHTML='<div class="delivery-empty">Inapakia delivery...</div>';
  const{data:driverRows,error:driverError}=await db.rpc("zune_delivery_active_drivers");if(driverError)throw driverError;drivers=driverRows||[];
- const{data:deliveryRows,error}=await db.rpc("zune_delivery_seller_queue");if(error)throw error;const{data:etaRows,error:etaError}=await db.rpc("zune_delivery_seller_eta");if(etaError)throw etaError;const etaById=new Map((etaRows||[]).map(x=>[x.delivery_id,x]));deliveries=(deliveryRows||[]).map(d=>({...d,...(etaById.get(d.delivery_id)||{})}));const{data:tracking,error:trackingError}=await db.rpc("zune_delivery_seller_tracking");if(trackingError)throw trackingError;trackingRows=tracking||[];render();
+ const deliveryRows=await getZuneSellerDeliveryQueue(db);const{data:etaRows,error:etaError}=await db.rpc("zune_delivery_seller_eta");if(etaError)throw etaError;const etaById=new Map((etaRows||[]).map(x=>[x.delivery_id,x]));deliveries=(deliveryRows||[]).map(d=>({...d,...(etaById.get(d.delivery_id)||{})}));const{data:tracking,error:trackingError}=await db.rpc("zune_delivery_seller_tracking");if(trackingError)throw trackingError;trackingRows=tracking||[];render();
  const rejectedNow=new Set(deliveries.filter(d=>d.driver_response_status==="rejected").map(d=>d.delivery_id));
  if(hasLoaded){const newlyRejected=[...rejectedNow].filter(id=>!knownRejected.has(id));if(newlyRejected.length)toast("Dereva amekataa ombi la oda "+newlyRejected.map(id=>"#"+id.slice(0,8).toUpperCase()).join(", ")+". Chagua dereva mwingine.");}
  knownRejected=rejectedNow;hasLoaded=true;
