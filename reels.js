@@ -3,7 +3,7 @@ const Upload=window.tus?.Upload;
 if(!Upload)throw new Error('TUS browser library haijapakia. Refresh ukurasa kisha ujaribu tena.');
 const URL='https://rpkogiieegqgxqbzwxwo.supabase.co';
 const KEY='sb_publishable_2TEqZv-NBM9n5knU46ngqA_wqO3V1uf';
-const db=createClient(URL,KEY,{auth:{storageKey:'zune-seller-portal-auth',persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
+const db=createClient(URL,KEY,{auth:{storageKey:'sb-rpkogiieegqgxqbzwxwo-auth-token',persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
 const $=s=>document.querySelector(s);
 let ownerId='',authUserId='',uploadPermission=false,storeName='Duka langu',previewUrl='';
 let activeTusUpload=null,activeTusFile=null,activeTusPath='';
