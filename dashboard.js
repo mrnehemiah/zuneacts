@@ -1,4 +1,5 @@
 import{createClient}from"https://esm.sh/@supabase/supabase-js@2";
+import{getZuneSellerOverview}from"./zune-api-client.js";
 const SUPABASE_URL="https://rpkogiieegqgxqbzwxwo.supabase.co",KEY="sb_publishable_2TEqZv-NBM9n5knU46ngqA_wqO3V1uf";
 const db=createClient(SUPABASE_URL,KEY,{auth:{storageKey:"sb-rpkogiieegqgxqbzwxwo-auth-token",persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
 const $=s=>document.querySelector(s);
@@ -21,8 +22,7 @@ if(storeError)console.warn("Store details:",storeError);const store=Array.isArra
 const name=store?.store_name||store?.name||"Duka lako la ZUNE";showSellerWelcome(name);$("#storeName").textContent=name;$("#sideStoreName").textContent=name;$("#profileButton").textContent=name.trim().charAt(0).toUpperCase()||"Z";
 const verified=String(store?.verification_status||"").toLowerCase()==="verified";const badge=$("#storeVerifiedBadge");if(badge)badge.hidden=!verified;
 if(store?.store_status)$("#storeStatus").textContent=store.store_status;
-const{data:overview,error:overviewError}=await db.rpc("zune_seller_dashboard_overview");
-if(overviewError)throw overviewError;
+const overview=await getZuneSellerOverview(db);
 const metrics=overview||{};
 $("#productCount").textContent=fmt(metrics.products||0);
 $("#newOrders").textContent=fmt(metrics.pending_orders||0);
@@ -48,8 +48,7 @@ async function setupSellerNotifications(ownerId){await refreshSellerNotification
 init();
 async function refreshOverviewMetrics(){
   try{
-    const{data:metrics,error}=await db.rpc("zune_seller_dashboard_overview");
-    if(error)throw error;
+    const metrics=await getZuneSellerOverview(db);
     const m=metrics||{};
     $("#productCount").textContent=fmt(m.products||0);
     $("#newOrders").textContent=fmt(m.pending_orders||0);
