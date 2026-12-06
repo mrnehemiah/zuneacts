@@ -1,6 +1,6 @@
 import{createClient}from"https://esm.sh/@supabase/supabase-js@2";
 const SUPABASE_URL="https://rpkogiieegqgxqbzwxwo.supabase.co",KEY="sb_publishable_2TEqZv-NBM9n5knU46ngqA_wqO3V1uf";
-export const supabase=createClient(SUPABASE_URL,KEY,{auth:{storageKey:"zune-seller-portal-auth",persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
+export const supabase=createClient(SUPABASE_URL,KEY,{auth:{storageKey:"sb-rpkogiieegqgxqbzwxwo-auth-token",persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
 export const $=s=>document.querySelector(s);
 export const lang=localStorage.getItem("zune-seller-language")==="en"?"en":"sw";
 export const tr=(sw,en)=>lang==="en"?en:sw;
