@@ -1,4 +1,4 @@
-import{boot,$,tr}from"./store-tools-core.js";
+import{boot,$,tr}from"./store-tools-core.js?v=20261206-auth-consistency-v2";
 let ctx,excelPromise=null;
 const money=n=>Number(n||0).toLocaleString("en-TZ",{maximumFractionDigits:2});
 function loadExcelJS(){if(window.ExcelJS)return Promise.resolve(window.ExcelJS);if(excelPromise)return excelPromise;excelPromise=new Promise((resolve,reject)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js";s.async=true;s.onload=()=>window.ExcelJS?resolve(window.ExcelJS):reject(new Error("Excel library haikupatikana."));s.onerror=()=>reject(new Error("Imeshindikana kupakia Excel exporter. Angalia internet."));document.head.append(s)});return excelPromise}
