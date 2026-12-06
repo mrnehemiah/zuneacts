@@ -1,7 +1,7 @@
 const SUPABASE_URL = "https://rpkogiieegqgxqbzwxwo.supabase.co";
 const SUPABASE_KEY = "sb_publishable_2TEqZv-NBM9n5knU46ngqA_wqO3V1uf";
 const MODULE_KEY = "seller_dashboard";
-const SESSION_KEYS = ["sb-rpkogiieegqgxqbzwxwo-auth-token","zune-seller-portal-auth"];
+const SESSION_KEYS = ["sb-rpkogiieegqgxqbzwxwo-auth-token"];
 
 const SELLER_APPLICATION_URL = "https://mrnehemiah.github.io/seller-application.html";
 const SELLER_ONBOARDING_PAGES = new Set(["index.html", "setup.html", "setup-verify.html", "store-setup.html", "storefront.html"]);
@@ -115,7 +115,7 @@ function readSession() {
   }
   if (!candidates.length) return null;
 
-  // Prefer a usable, unexpired Supabase session over a stale legacy copy.
+  // Read only the canonical Supabase key used by every Seller Portal auth client.
   const usable = candidates.filter(item => !item.expiresAt || item.expiresAt > now + 30);
   const pool = usable.length ? usable : candidates;
   pool.sort((a, b) => b.expiresAt - a.expiresAt);
