@@ -1,7 +1,7 @@
 const SUPABASE_URL = "https://rpkogiieegqgxqbzwxwo.supabase.co";
 const SUPABASE_KEY = "sb_publishable_2TEqZv-NBM9n5knU46ngqA_wqO3V1uf";
 const MODULE_KEY = "seller_dashboard";
-const SESSION_KEYS = ["zune-seller-portal-auth","sb-rpkogiieegqgxqbzwxwo-auth-token"];
+const SESSION_KEYS = ["sb-rpkogiieegqgxqbzwxwo-auth-token","zune-seller-portal-auth"];
 
 const SELLER_APPLICATION_URL = "https://mrnehemiah.github.io/seller-application.html";
 const SELLER_ONBOARDING_PAGES = new Set(["index.html", "setup.html", "setup-verify.html", "store-setup.html", "storefront.html"]);
