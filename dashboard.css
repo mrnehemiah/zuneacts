@@ -94,3 +94,41 @@
 .bottom-nav .bottom-link{transition:transform .2s ease,color .2s ease}
 .bottom-nav .bottom-link:active{transform:translateY(-3px) scale(.97)}
 @media(prefers-reduced-motion:reduce){.welcome-3d-store,.welcome-store-orb,.hero-mark-orbit{animation:none!important}}
+
+
+/* Seller Center — responsive layout hardening */
+html{min-width:320px;width:100%;overflow-x:clip;-webkit-text-size-adjust:100%}
+body,.app-shell,.main-area{min-width:0;max-width:100%;width:100%;overflow-x:clip}
+img,video,canvas,iframe{max-width:100%;height:auto}
+button,input,select,textarea{max-width:100%;min-width:0}
+.page-content{width:100%;min-width:0}
+.table-wrap,.table-responsive{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media(min-width:701px) and (max-width:1100px){
+ .sidebar{width:220px;padding-inline:13px}
+ .main-area{margin-left:220px}
+ .topbar{padding-inline:22px}
+ .page-content{padding:26px 22px 45px}
+ .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+ .sidebar{width:min(86vw,300px);max-width:300px;transform:translateX(-105%);transition:transform .25s ease}
+ .sidebar.is-open,.sidebar.open,.sidebar.active{transform:translateX(0)}
+ .main-area{margin-left:0;width:100%;padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+ .topbar{height:62px;padding:0 13px;gap:9px}
+ .mobile-brand{display:flex;min-width:0}
+ .page-content{padding:20px 13px 35px}
+ .welcome-row{align-items:flex-start;gap:12px;flex-wrap:wrap}
+ .store-banner{align-items:flex-start;flex-wrap:wrap;padding:17px}
+ .store-banner-copy{min-width:0;flex:1 1 180px}
+ .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .stat-card{min-width:0;padding:14px}
+ .section-heading,.panel-heading{align-items:flex-start;gap:10px;flex-wrap:wrap}
+ .panel,.chart-card,.table-card{min-width:0;max-width:100%}
+ .bottom-nav{left:10px;right:10px;bottom:max(8px,env(safe-area-inset-bottom));max-width:calc(100% - 20px)}
+}
+@media(max-width:390px){
+ .page-content{padding-inline:10px}
+ .stats-grid{gap:8px}
+ .stat-card{padding:11px}
+ .store-banner{padding:14px}
+}
