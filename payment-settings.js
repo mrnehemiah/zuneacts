@@ -1,4 +1,4 @@
-import{boot,$}from"./store-tools-core.js";
+import{boot,$}from"./store-tools-core.js?v=20261206-auth-consistency-v2";
 const labels={mpesa:"M-Pesa",airtel_money:"Airtel Money",mixx_by_yas:"Mixx by Yas",halopesa:"HaloPesa"};
 let ctx=null,rows=[];
 const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
