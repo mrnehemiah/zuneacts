@@ -1,4 +1,4 @@
-import{boot,$,tr}from"./store-tools-core.js";
+import{boot,$,tr}from"./store-tools-core.js?v=20261206-auth-consistency-v2";
 const money=n=>"TSh "+Number(n||0).toLocaleString("en-US");
 function node(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e}
 async function init(){
