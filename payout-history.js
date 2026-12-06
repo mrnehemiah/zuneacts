@@ -1,4 +1,4 @@
-import{boot,$}from"./store-tools-core.js";
+import{boot,$}from"./store-tools-core.js?v=20261206-auth-consistency-v2";
 const money=n=>"TSh "+Number(n||0).toLocaleString("en-US",{maximumFractionDigits:2});
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const status={available:"Inapatikana",paid:"Imelipwa",reversed:"Imebatilishwa"};
