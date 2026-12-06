@@ -1,4 +1,4 @@
-import{boot,$,tr}from"./store-tools-core.js";
+import{boot,$,tr}from"./store-tools-core.js?v=20261206-auth-consistency-v2";
 const PRESETS={
  classic:{forest:"#0b3026",emerald:"#168568",accent:"#e4c783"},
  modern:{forest:"#234b72",emerald:"#2878b8",accent:"#8dc8ef"},
