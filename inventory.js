@@ -29,8 +29,7 @@ function updateMetrics(){
 async function load(){
  const button=el("refresh");button.disabled=true;button.textContent="…";
  try{
-  const{data,error}=await ctx.supabase.from("products").select("id,title,category,price,stock_quantity,image_url,moderation_status,published_at,removed_at,seller_archived_at,created_at").eq("vendor_id",ctx.store.owner_id).is("removed_at",null).is("seller_archived_at",null).order("created_at",{ascending:false}).limit(2000);
-  if(error)throw error;products=data||[];updateMetrics();render();
+  const pageSize=1000;let from=0,all=[];for(let page=0;page<50;page++){const{data,error}=await ctx.supabase.from("products").select("id,title,category,price,stock_quantity,image_url,moderation_status,published_at,removed_at,seller_archived_at,created_at").eq("vendor_id",ctx.store.owner_id).is("removed_at",null).is("seller_archived_at",null).order("created_at",{ascending:false}).range(from,from+pageSize-1);if(error)throw error;all=all.concat(data||[]);if(!data||data.length<pageSize)break;from+=pageSize}products=all;updateMetrics();render();
  }catch(error){console.error("[ZUNE inventory]",error);showMessage("Imeshindikana kupakia inventory. Hakikisha akaunti ina ruhusa ya kuona stock ya duka lako.","Could not load inventory. Check seller access to store stock.",true);el("inventoryRows").replaceChildren()}
  finally{button.disabled=false;button.textContent="↻"}
 }
