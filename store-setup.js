@@ -110,7 +110,7 @@ async function init() {
     const status = String(context.application_status || "pending").toLowerCase();
     renderGate(tr("Maombi bado hayajaidhinishwa","Application not approved yet"),
       tr("Hali ya maombi yako ni: ","Your application status is: ") + status + tr(". Unaweza kutengeneza duka baada ya Admin kuidhinisha maombi yako.",". You can create your store after Admin approves your application."),
-      '<a class="setup-link" href="https://mrnehemiah.github.io/Z-marketing-/seller-application.html">' + tr("Angalia maombi yangu","View my application") + '</a>', "pending");
+      '<a class="setup-link" href="https://mrnehemiah.github.io/seller-application.html">' + tr("Angalia maombi yangu","View my application") + '</a>', "pending");
     return;
   }
   renderForm(context);

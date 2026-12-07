@@ -33,3 +33,5 @@ jobs:
             echo "Checking ${file}"
             node --input-type=module --check < "${file}"
           done
+      - name: Run cross-repository route regression tests
+        run: node --test tests/*.test.mjs
