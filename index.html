@@ -2,88 +2,172 @@
 <html lang="sw">
 <head>
 <script type="module">
-import { enforceZuneServiceAccess } from "./zune-service-guard.js?v=20261129-global-lock";
+import { enforceZuneServiceAccess } from "./zune-service-guard.js?v=20261206-auth-consistency-v2";
 await enforceZuneServiceAccess();
 </script>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#087f5b">
-  <meta name="description" content="ZUNE Seller Portal — ingia kusimamia duka lako.">
-  <title>ZUNE | Seller Login</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="login.css?v=seller-pin-four-digit-20261201-2">
-<link rel="stylesheet" href="premium-3d.css?v=20261121">
-  <link rel="stylesheet" href="premium-3d.css?v=20261122-global-3d-1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#dce6e4">
+<meta name="description" content="ZUNE Seller Portal — ingia au fungua duka lako.">
+<title>ZUNE | Seller Portal</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="premium-3d.css?v=20261122-global-3d-1">
+<link rel="stylesheet" href="login.css?v=20261204-compact-card-v1">
+<link rel="stylesheet" href="login-compact.css?v=1">
 </head>
+
 <body>
-  <main class="login-page">
-    <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
-    <header class="brand-lockup" aria-label="ZUNE">
-      <div class="circle-logo" aria-label="Z U N E">
-        <span class="logo-letter">Z</span><span class="logo-letter">U</span><span class="logo-letter">N</span><span class="logo-letter">E</span>
-      </div>
-      <span class="portal-label" data-i18n="portal">SELLER PORTAL</span>
-    </header>
+<main class="login-page compact-login-page">
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
 
-    <section class="login-card" aria-labelledby="loginTitle">
-      <div class="card-topline">
-        <div class="secure-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5 19 7v5.2c0 4.2-2.8 7.1-7 8.8-4.2-1.7-7-4.6-7-8.8V7l7-3.5Z"/><path d="m9 12 2 2 4-4"/></svg></div>
-        <div class="language-switch" aria-label="Language">
-          <button type="button" class="lang-btn active" data-lang="sw">SW</button>
-          <span></span><button type="button" class="lang-btn" data-lang="en">EN</button>
-        </div>
-      </div>
-      <div class="card-heading">
-        <p class="eyebrow" data-i18n="welcome">KARIBU TENA</p>
-        <h1 id="loginTitle" data-i18n="title">Ingia kwenye akaunti yako</h1>
-        <p class="subtitle" data-i18n="subtitle">Tumia email na password ya akaunti yako ya ZUNE kuendelea.</p>
+  <div class="ambient-orb orb-one" aria-hidden="true"></div>
+  <div class="ambient-orb orb-two" aria-hidden="true"></div>
+  <div class="ambient-orb orb-three" aria-hidden="true"></div>
+
+  <section class="login-card compact-login-card" aria-labelledby="loginTitle">
+
+    <div class="compact-card-header">
+      <div class="compact-brand-mark" aria-hidden="true"><img src="sellers-logo.svg" alt=""></div>
+
+      <div class="compact-brand-copy">
+        <span>ZUNE</span>
+        <small>SELLER PORTAL</small>
       </div>
 
-      <form id="storeLoginForm" novalidate>
-        <label for="storeLoginName" data-i18n="storeLabel">Jina la duka</label>
-        <div class="field">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18l-1.5-6h-15L3 10Z"/><path d="M5 10v10h14V10M9 20v-6h6v6"/></svg>
-          <input id="storeLoginName" name="store_name" type="text" autocomplete="organization" placeholder="Mfano: Big Shop" maxlength="80" required>
-        </div>
+      <div class="language-switch" aria-label="Language">
+        <button type="button" class="lang-btn active" data-lang="sw">SW</button>
+        <span></span>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+      </div>
+    </div>
+
+    <div class="card-heading compact-card-heading">
+      <p class="eyebrow">SELLER ACCESS</p>
+      <h1 id="loginTitle">Karibu tena</h1>
+      <p class="subtitle" id="loginSubtitle">
+        Andika jina la duka lako ili kuendelea.
+      </p>
+    </div>
+
+    <form id="storeLookupForm" novalidate>
+      <label for="storeName">Jina la duka</label>
+
+      <div class="field">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 10h18l-1.5-6h-15L3 10Z"/>
+          <path d="M5 10v10h14V10M9 20v-6h6v6"/>
+        </svg>
+
+        <input
+          id="storeName"
+          name="store_name"
+          type="text"
+          autocomplete="organization"
+          placeholder="Mfano: ZUNE Fashion"
+          maxlength="80"
+          required
+        >
+      </div>
+
+      <div id="passwordPanel" hidden>
         <div class="password-row">
-          <label for="storeLoginPassword" data-i18n="passwordLabel">Password ya duka</label>
-          <a class="link-button" href="./setup.html?mode=reset" data-i18n="forgot">Umesahau password?</a>
+          <label for="storePassword">Seller Password</label>
+          <a class="link-button" href="./setup.html?mode=reset" id="forgotPassword">
+            Umesahau password?
+          </a>
         </div>
+
         <div class="field">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10" width="15" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v2"/></svg>
-          <input id="storeLoginPassword" name="password" type="password" autocomplete="current-password" placeholder="Ingiza password ya duka" minlength="4" maxlength="128" required>
-          <button type="button" class="eye-button" id="toggleStorePassword" aria-label="Onyesha password"><svg viewBox="0 0 24 24"><path d="M2.5 12s3.2-6 9.5-6 9.5 6 9.5 6-3.2 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.5"/></svg></button>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="4.5" y="10" width="15" height="10" rx="2"/>
+            <path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v2"/>
+          </svg>
+
+          <input
+            id="storePassword"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            minlength="8"
+            maxlength="128"
+            placeholder="Weka password yako"
+          >
+
+          <button
+            type="button"
+            class="eye-button"
+            id="toggleStorePassword"
+            aria-label="Onyesha password"
+          >
+            <svg viewBox="0 0 24 24">
+              <path d="M2.5 12s3.2-6 9.5-6 9.5 6 9.5 6-3.2 6-9.5 6-9.5-6-9.5-6Z"/>
+              <circle cx="12" cy="12" r="2.5"/>
+            </svg>
+          </button>
         </div>
-        <p id="storeLoginMessage" class="form-message" role="status" aria-live="polite"></p>
-        <button class="submit-button" type="submit" id="storeLoginButton"><span data-i18n="login">INGIA</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
-      </form>
-      <button class="account-login-toggle" id="showAccountLogin" type="button" data-i18n="accountLogin">Admin au Seller anayeunda duka kwa mara ya kwanza? Tumia ZUNE Account</button>
-      <form id="loginForm" class="account-login-form" hidden novalidate>
-        <div class="account-login-heading" data-i18n="accountLoginHeading">ZUNE Account Login</div>
-        <label for="loginEmail" data-i18n="emailLabel">Email</label>
-        <div class="field">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-          <input id="loginEmail" name="email" type="email" autocomplete="username" placeholder="name@example.com" maxlength="254">
-        </div>
-        <div class="password-row"><label for="loginPassword" data-i18n="passwordLabel">Password</label><a class="link-button" href="https://mrnehemiah.github.io/zune-account-/forgot-password.html" data-i18n="forgot">Umesahau password?</a></div>
-        <div class="field">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10" width="15" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v2"/></svg>
-          <input id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="Ingiza password yako" minlength="6" maxlength="128">
-          <button type="button" class="eye-button" id="togglePassword" aria-label="Onyesha password"><svg viewBox="0 0 24 24"><path d="M2.5 12s3.2-6 9.5-6 9.5 6 9.5 6-3.2 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.5"/></svg></button>
-        </div>
-        <p id="formMessage" class="form-message" role="status" aria-live="polite"></p>
-        <button class="submit-button" type="submit" id="loginButton"><span data-i18n="accountSignIn">CONTINUE WITH ZUNE ACCOUNT</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
-        <button class="account-login-toggle secondary" id="showStoreLogin" type="button" data-i18n="backStoreLogin">Rudi Seller Login</button>
-      </form>
-      <div class="card-footer onboarding-paths" aria-label="Seller onboarding options">
-        <section class="path-card path-apply"><span class="path-icon" aria-hidden="true">✦</span><div class="path-copy"><strong data-i18n="newSeller">Mpya ZUNE?</strong><p data-i18n="applySeller">Tuma maombi ya kujiunga kama Seller kupitia ZUNE Marketplace.</p><a href="https://mrnehemiah.github.io/seller-application.html" target="_blank" rel="noopener noreferrer" data-i18n="applyCta">OMBA KUWA SELLER <span aria-hidden="true">↗</span></a></div></section>
-        <section class="path-card path-create"><span class="path-icon" aria-hidden="true">✓</span><div class="path-copy"><strong data-i18n="verifiedSeller">Tayari umeidhinishwa na kuthibitishwa?</strong><p data-i18n="verifiedSellerHelp">Ingia kwa akaunti yako ya ZUNE. Kama bado huna duka, tutakupeleka moja kwa moja kulitengeneza.</p></div></section>
+      </div>
+
+      <p id="formMessage" class="form-message" role="status" aria-live="polite"></p>
+
+      <div id="statusMotion" class="status-motion" hidden aria-live="polite">
+        <span class="status-motion-icon">✦</span>
+        <span id="statusMotionText"></span>
+      </div>
+
+      <button class="submit-button compact-submit-button" type="submit" id="continueButton">
+        <span id="continueLabel">ENDELEA</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 12h14m-6-6 6 6-6 6"/>
+        </svg>
+      </button>
+    </form>
+
+    <section id="openStorePanel" class="path-card path-apply compact-open-store" hidden>
+      <span class="path-icon" aria-hidden="true">
+        <svg viewBox="0 0 32 32" focusable="false">
+          <path d="M4 13.2 6.4 5h19.2l2.4 8.2v2.1a3.4 3.4 0 0 1-5.7 2.5 3.4 3.4 0 0 1-4.9 0 3.4 3.4 0 0 1-4.9 0 3.4 3.4 0 0 1-5.7-2.5v-2.1Z"/>
+          <path d="M7.2 17.1V27h17.6v-9.9M12 27v-6.5h8V27M4.5 13.2h23"/>
+        </svg>
+      </span>
+
+      <div class="path-copy">
+        <strong id="openStoreTitle">Huna duka la ZUNE?</strong>
+        <p id="openStoreText">
+          Tuma maombi ya kufungua duka kupitia ZUNE Marketplace.
+        </p>
+        <a href="https://mrnehemiah.github.io/seller-application.html" id="openStoreLink">
+          FUNGUA DUKA <span aria-hidden="true">↗</span>
+        </a>
       </div>
     </section>
-    <footer class="page-footer"><span>© 2026 ZUNE</span><a href="https://whatsapp.com/channel/0029Vb98cx12v1J0skZQ5K36" target="_blank" rel="noopener" data-i18n="help">Unahitaji msaada?</a></footer>
-  </main>
-  <script type="module" src="./login.js?v=seller-pin-four-digit-20261201-2"></script>
+
+    <div class="compact-card-footnote">
+      <span class="compact-footnote-dot"></span>
+      Secure seller sign-in
+    </div>
+  </section>
+
+  <div class="login-loading-scene" id="loginLoadingScene" hidden role="status" aria-live="polite">
+    <div class="loading-scene-orbit">
+      <span></span><span></span><span></span><b><img src="sellers-logo.svg" alt=""></b>
+    </div>
+    <strong id="loadingSceneText">Signing you in…</strong>
+    <small>ZUNE SELLER PORTAL</small>
+  </div>
+
+  <footer class="page-footer compact-page-footer">
+    <span>© 2026 ZUNE</span>
+    <a href="https://whatsapp.com/channel/0029Vb98cx12v1J0skZQ5K36" target="_blank" rel="noopener">
+      Unahitaji msaada?
+    </a>
+  </footer>
+</main>
+
+<script type="module" src="./login.js?v=20261206-session-guard-v1"></script>
 </body>
 </html>
