@@ -25,8 +25,13 @@ function maskEmail(value: string) {
   if (!domain) return "akaunti ya ZUNE iliyosajiliwa";
   return (name.length > 2 ? name.slice(0, 2) : name.slice(0, 1)) + "•••@" + domain;
 }
+function getRateLimitClientIp(req: Request) {
+  // Supabase-hosted function requests pass through Cloudflare, which supplies the client IP.
+  // Do not trust the caller-controlled first value in X-Forwarded-For for security rate limits.
+  return req.headers.get("cf-connecting-ip")?.trim() || "unknown";
+}
 async function rateAllowed(action: string, storeName: string, req: Request) {
-  const ip = (req.headers.get("x-forwarded-for") || req.headers.get("cf-connecting-ip") || "unknown").split(",")[0].trim();
+  const ip = getRateLimitClientIp(req);
   const raw = new TextEncoder().encode(action + "|" + storeName.toLowerCase() + "|" + ip);
   const digest = await crypto.subtle.digest("SHA-256", raw);
   const key = Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, "0")).join("");
