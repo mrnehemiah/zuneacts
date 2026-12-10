@@ -32,3 +32,5 @@ jobs:
               node --input-type=module --check < "$file"
             fi
           done
+      - name: Run seller trusted client-IP rate-limit regression test
+        run: node tests/seller-auth-rate-limit.test.mjs
