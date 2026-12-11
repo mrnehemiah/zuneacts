@@ -89,13 +89,19 @@ async function init(){
     if(auction&&(dailyBudget<=0||dailyBudget>totalBudget))throw new Error("Bajeti ya siku lazima iwe chanya na isizidi bajeti yote.");
     const payload={seller_id:ctx.store.owner_id,store_id:ctx.storeId,product_id:$("#product").value||null,package_id:pkg.id,campaign_type:pkg.campaign_type,placement:$("#placement").value,title:$("#title").value.trim(),creative_url:$("#creative").value.trim()||null,budget_tzs:totalBudget,starts_at:start,ends_at:end,status:"pending_review",pricing_model:pricing,billing_mode:$("#billingMode").value,attribution_window_days:7};
     const {data,error}=await ctx.supabase.from("ad_campaigns").insert(payload).select("id").single();if(error)throw error;
-    if(pricing==="auction"){
-     const bid=await ctx.supabase.rpc("zune_seller_place_ad_bid",{p_campaign_id:data.id,p_bid_type:$("#bidType").value,p_bid_amount_tzs:Number($("#bidAmount").value),p_daily_budget_tzs:dailyBudget,p_seller_note:"Submitted from Seller Ads Dashboard"});
-     if(bid.error)throw bid.error;
-    }else if(pricing==="hybrid"){
-     const cpc=hybridCpc,cpm=hybridCpm,daily=Number($("#dailyBudget").value);
-     if(cpc>0){const bid=await ctx.supabase.rpc("zune_seller_place_ad_bid",{p_campaign_id:data.id,p_bid_type:"cpc",p_bid_amount_tzs:cpc,p_daily_budget_tzs:daily,p_seller_note:"Hybrid CPC bid"});if(bid.error)throw bid.error;}
-     if(cpm>0){const bid=await ctx.supabase.rpc("zune_seller_place_ad_bid",{p_campaign_id:data.id,p_bid_type:"cpm",p_bid_amount_tzs:cpm,p_daily_budget_tzs:daily,p_seller_note:"Hybrid CPM bid"});if(bid.error)throw bid.error;}
+    try {
+     if(pricing==="auction"){
+      const bid=await ctx.supabase.rpc("zune_seller_place_ad_bid",{p_campaign_id:data.id,p_bid_type:$("#bidType").value,p_bid_amount_tzs:Number($("#bidAmount").value),p_daily_budget_tzs:dailyBudget,p_seller_note:"Submitted from Seller Ads Dashboard"});
+      if(bid.error)throw bid.error;
+     }else if(pricing==="hybrid"){
+      const cpc=hybridCpc,cpm=hybridCpm,daily=Number($("#dailyBudget").value);
+      if(cpc>0){const bid=await ctx.supabase.rpc("zune_seller_place_ad_bid",{p_campaign_id:data.id,p_bid_type:"cpc",p_bid_amount_tzs:cpc,p_daily_budget_tzs:daily,p_seller_note:"Hybrid CPC bid"});if(bid.error)throw bid.error;}
+      if(cpm>0){const bid=await ctx.supabase.rpc("zune_seller_place_ad_bid",{p_campaign_id:data.id,p_bid_type:"cpm",p_bid_amount_tzs:cpm,p_daily_budget_tzs:daily,p_seller_note:"Hybrid CPM bid"});if(bid.error)throw bid.error;}
+     }
+    }catch(bidError){
+     const cleanup=await ctx.supabase.from("ad_campaigns").delete().eq("id",data.id).eq("seller_id",owner);
+     if(cleanup.error)console.error("Failed to remove incomplete Ads campaign:",cleanup.error);
+     throw new Error("Zabuni haikukamilika; kampeni haijaachwa kama ombi lililokamilika. "+(bidError.message||"Jaribu tena."));
     }
     message("Kampeni imetumwa kwa Admin Mkuu kwa ukaguzi.","Campaign submitted to Admin Mkuu for review.",true);
     e.target.reset();await load();
